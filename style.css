@@ -214,3 +214,4 @@ footer{text-align:center;font-size:13px}
 .note.fine p{margin:0;color:var(--ash);font:400 13px/1.55 'Space Grotesk',system-ui,sans-serif}
 .note.fine p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--track)}
 .wm .cone{color:var(--moss)!important}
+.note.fine p+p{margin-top:8px;padding-top:0;border-top:0}
