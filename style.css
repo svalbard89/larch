@@ -110,3 +110,9 @@ header .wm{font-size:24px}
 .landing .hero{background:none;border-radius:0}
 .hero .lead{max-width:760px}
 .wm .cone{width:.72em;height:1em;margin:0 .04em}
+
+/* wordmark: LARCH, cone, RUN on one line */
+.wm{align-items:center;gap:.28em;font-size:24px}
+.wm .cone{width:.6em;height:.86em;margin:0}
+.wm small{display:none}
+@media (max-width:640px){.wm{font-size:19px}}
