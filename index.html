@@ -33,7 +33,7 @@
 <section class="block" id="how">
   <div class="grid3">
     <div><h3>Adapts to you</h3><p>Runs arrive from your watch and are matched to your plan. Updated by you anytime.</p></div>
-    <div><h3>Coach feedback</h3><p>Rules on training load and recovery. Every suggestion comes with a reason.</p></div>
+    <div><h3>Coach feedback</h3><p>Clear guidance on load and recovery. Every suggestion comes with a reason.</p></div>
     <div><h3>Avoid overtraining</h3><p>Plan responds to how you feel. Consistent training, then fast.</p></div>
     <div><h3>No fluff</h3><p>No AI chatbot to second guess, no socials.</p></div>
   </div>
@@ -52,6 +52,12 @@
 <p class="note">Larch Run gives training guidance, not medical advice. If something hurts, stop and see a qualified professional.</p>
 
 </main>
+<script>
+(function(){var pill=document.querySelector('.cta'),mains=document.querySelectorAll('.btn');
+if(!pill||!('IntersectionObserver' in window))return;var vis=new Set();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});pill.classList.toggle('quiet',vis.size>0)},{rootMargin:'-70px 0px 0px 0px'});
+mains.forEach(function(b){io.observe(b)})})();
+</script>
 <script async src="https://tally.so/widgets/embed.js"></script>
 </body>
 </html>
