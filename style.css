@@ -204,3 +204,8 @@ footer{text-align:center;font-size:13px}
 .why em{font-style:italic;color:var(--moss)}
 .why .cone{width:.62em;height:.86em;color:var(--moss);flex:none}
 .why em{font-style:normal}
+/* free beta label: one line, roomy padding */
+.btn,.cta{white-space:nowrap}
+.btn{padding-left:30px!important;padding-right:30px!important}
+.landing .inner .cta{padding-left:20px!important;padding-right:20px!important}
+@media (max-width:640px){.landing .inner .cta{padding-left:16px!important;padding-right:16px!important}}
