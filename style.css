@@ -1,6 +1,6 @@
 /* Larch Run: matches the Goat Life app (dark, bone, Syne + Space Grotesk + JetBrains Mono) */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap');
-:root{--bg:#0B0D10;--card:#181C23;--rec:#20252F;--bone:#EAE6DF;--ash:#A8A59F;--dim:#8F8C85;--track:#292E37;--warn:#E04826}
+:root{--bg:#0f1311;--card:#161b18;--rec:#1f2622;--bone:#ece8dd;--ash:#b6b8ac;--dim:#8d9387;--track:#2a322d;--warn:#E04826;--moss:#7c9a72;--moss2:#6a8862;--lichen:#b4b085}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--ash);font:400 16px/1.65 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -62,3 +62,50 @@ body.light nav a{background:#fff}
 body.light .phone{border-color:#14171C}
 body.light .shots figcaption{background:#fff}
 html.light{background:#EFEBE4}
+
+/* ---- Larch Run: pine-moss palette, wordmark, centred landing ---- */
+.wm{display:inline-flex;align-items:flex-end;color:var(--bone);text-decoration:none;position:relative;font:800 26px/1 Syne,sans-serif;letter-spacing:.02em;padding-bottom:0}
+.wm .wl{display:block}
+.wm .cone{width:.62em;height:.9em;margin:0 .06em;color:var(--bone);flex:none}
+.wm small{position:absolute;right:0;bottom:-11px;font:600 9px/1 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--dim)}
+.btn,.cta{background:var(--moss)!important;color:#0d120e!important;font-weight:600}
+.btn:hover,.cta:hover{background:#8aa87f!important}
+.landing{background:var(--bg)}
+.topo{position:fixed;inset:0 auto 0 0;width:min(46vw,560px);background:url(topo.svg) left top/auto 100% no-repeat;opacity:.17;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 20%,transparent 100%);mask-image:linear-gradient(90deg,#000 20%,transparent 100%)}
+.landing header.top{position:sticky;top:0;z-index:5;background:rgba(15,19,17,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--track);padding:0}
+.landing .inner{max-width:1080px;margin:0 auto;padding:16px 20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.landing nav{gap:2px}
+.landing nav a{background:none;font:500 14px/1 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:var(--ash);padding:10px 14px}
+.landing nav a:hover{color:var(--bone)}
+.landing .cta{display:inline-block;padding:11px 20px;border-radius:12px;font:500 14px/1 'Space Grotesk',sans-serif;text-decoration:none;letter-spacing:0;text-transform:none}
+.landing main{max-width:1080px;margin:0 auto;padding:0 20px 56px;position:relative;z-index:1}
+.hero{text-align:center;padding:72px 0 40px}
+.hero h1{font:700 clamp(46px,9vw,92px)/1 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:-.035em;color:var(--bone);margin:0 0 22px}
+.hero h1 em{font-style:normal;color:var(--moss)}
+.hero .lead{max-width:620px;margin:0 auto 28px;font-size:clamp(17px,2.4vw,22px);color:var(--ash)}
+.landing .btn{margin-top:0;padding:15px 26px;border-radius:12px;font:500 16px/1 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:0}
+.free{margin:16px 0 0;font-size:15px;color:var(--dim)}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2.4vw,28px);margin:48px auto 18px;max-width:900px}
+.phones .phone{flex:1 1 0;max-width:260px;min-width:0;margin:0;border-width:5px;border-radius:28px;border-color:#2b332e;background:#000}
+.phones .mid{margin-top:-18px}
+.c{text-align:center}
+.block{border-top:1px solid var(--track);padding:44px 0}
+.block .label{color:var(--lichen)}
+.block h3{font:700 18px/1.2 'Space Grotesk',sans-serif;color:var(--bone);margin:0 0 8px;text-transform:none}
+.lead2{font-size:clamp(18px,2.4vw,22px);color:var(--bone);max-width:700px}
+.beta .big{font:700 clamp(28px,5vw,40px)/1.1 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:-.02em;color:var(--bone);margin:0 0 12px}
+.landing .note{margin:8px 0 0}
+.landing footer{margin-top:28px}
+@media (max-width:640px){
+ .landing .inner{padding:12px 14px 20px;gap:8px}.landing nav{display:none}.wm{font-size:22px}
+ .hero{padding:44px 0 28px}.grid3{grid-template-columns:1fr}
+ .phones .phone:not(.mid){display:none}.phones .mid{margin-top:0;max-width:260px}
+ .topo{width:70vw;opacity:.13}
+}
+/* privacy page header */
+header .wm{font-size:24px}
+.landing header.top{display:block}
+.landing .hero{background:none;border-radius:0}
+.hero .lead{max-width:760px}
+.wm .cone{width:.72em;height:1em;margin:0 .04em}
