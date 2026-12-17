@@ -176,3 +176,11 @@ strong{color:var(--bone)}
 .landing .inner{display:flex;justify-content:space-between}
 .landing .inner .wm{grid-column:auto;justify-self:auto}
 @media (max-width:640px){.landing .inner .cta{display:inline-block}.landing .inner{display:flex}.landing .inner .wm{font-size:26px}.landing .inner .cta{padding:9px 14px;font-size:13px;white-space:nowrap}}
+
+.rules{background:var(--card);border:1px solid var(--track);border-radius:24px;padding:30px 28px;margin:12px 0}
+.rules .label{margin-bottom:10px}
+.rules .lead2{margin:0}
+.beta{text-align:center;padding-top:28px}
+.beta .btn{margin:0 auto}
+.beta .muted{max-width:620px;margin:14px auto 0}
+.note{font-size:13px;line-height:1.55}
