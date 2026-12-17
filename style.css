@@ -209,3 +209,7 @@ footer{text-align:center;font-size:13px}
 .btn{padding-left:30px!important;padding-right:30px!important}
 .landing .inner .cta{padding-left:20px!important;padding-right:20px!important}
 @media (max-width:640px){.landing .inner .cta{padding-left:16px!important;padding-right:16px!important}}
+
+.note.fine{text-align:left}
+.note.fine p{margin:0;color:var(--ash);font:400 13px/1.55 'Space Grotesk',system-ui,sans-serif}
+.note.fine p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--track)}
