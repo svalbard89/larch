@@ -203,3 +203,4 @@ footer{text-align:center;font-size:13px}
 .why{font:500 clamp(30px,5vw,52px)/1.05 'Newsreader',Georgia,serif;letter-spacing:-.02em;color:var(--bone);margin:0 0 16px;display:flex;align-items:center;gap:.25em}
 .why em{font-style:italic;color:var(--moss)}
 .why .cone{width:.62em;height:.86em;color:var(--moss);flex:none}
+.why em{font-style:normal}
