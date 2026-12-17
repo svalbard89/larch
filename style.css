@@ -186,3 +186,6 @@ strong{color:var(--bone)}
 .note{font-size:13px;line-height:1.55}
 footer{text-align:center;font-size:13px}
 .rules h3{font:700 19px/1.2 'Space Grotesk',sans-serif;color:var(--bone);margin:0 0 8px}.rules p{margin:0}
+
+.grid3{grid-template-columns:repeat(2,1fr)}.grid3 h3{text-transform:none!important;font-family:"Space Grotesk",sans-serif!important;letter-spacing:0!important}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}}
