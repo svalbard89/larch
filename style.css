@@ -75,6 +75,7 @@ html.light{background:#EFEBE4}
   -webkit-mask-image:linear-gradient(90deg,#000 20%,transparent 100%);mask-image:linear-gradient(90deg,#000 20%,transparent 100%)}
 .landing header.top{position:sticky;top:0;z-index:5;background:rgba(15,19,17,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--track);padding:0}
 .landing .inner{max-width:1080px;margin:0 auto;padding:16px 20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.landing .inner{justify-content:flex-start}.landing nav{gap:2px;margin-left:auto}.landing .inner .cta{margin-left:8px}
 .landing nav{gap:2px}
 .landing nav a{background:none;font:500 14px/1 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:var(--ash);padding:10px 14px}
 .landing nav a:hover{color:var(--bone)}
