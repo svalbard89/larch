@@ -185,3 +185,4 @@ strong{color:var(--bone)}
 .beta .muted{max-width:620px;margin:14px auto 0}
 .note{font-size:13px;line-height:1.55}
 footer{text-align:center;font-size:13px}
+.rules h3{font:700 19px/1.2 'Space Grotesk',sans-serif;color:var(--bone);margin:0 0 8px}.rules p{margin:0}
