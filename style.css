@@ -1,0 +1,38 @@
+/* Larch Run: matches the Goat Life app (dark, bone, Syne + Space Grotesk + JetBrains Mono) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+:root{--bg:#0B0D10;--card:#181C23;--rec:#20252F;--bone:#EAE6DF;--ash:#A8A59F;--dim:#8F8C85;--track:#292E37;--warn:#E04826}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ash);font:400 16px/1.65 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone)}
+.brand img{width:46px;height:46px;border-radius:12px}
+.brand b{display:block;white-space:nowrap;font:800 24px/1 Syne,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.brand span{display:block;font:500 11px/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin-top:5px}
+nav{display:flex;gap:6px}
+nav a{font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--ash);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--card)}
+nav a[aria-current]{background:var(--bone);color:var(--bg)}
+.hero,.card{background:var(--card);border-radius:18px;padding:22px 20px;margin:0 0 12px}
+.hero{padding:30px 22px}
+.label{font:500 11px/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0 0 10px}
+h1{font:800 34px/1.05 Syne,sans-serif;text-transform:uppercase;color:var(--bone);margin:0 0 14px;letter-spacing:.005em}
+h2{font:500 11px/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0 0 12px}
+p{margin:0 0 12px}
+p:last-child,ul:last-child{margin-bottom:0}
+.lead{font-size:18px;color:var(--bone)}
+strong{color:var(--bone);font-weight:600}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:0 0 8px}
+li::marker{color:var(--dim)}
+a{color:var(--bone);text-decoration-color:var(--dim);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--bone)}
+.btn{display:inline-block;margin-top:6px;padding:14px 22px;border-radius:999px;background:var(--bone);color:var(--bg);font:600 13px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;text-decoration:none}
+.note{border:1px solid var(--track);border-radius:14px;padding:14px 16px;color:var(--ash)}
+.muted{color:var(--dim);font:400 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}
+footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--track);font:400 12px/1.6 'JetBrains Mono',monospace;color:var(--dim);letter-spacing:.03em}
+footer a{color:var(--ash)}
+@media (max-width:520px){h1{font-size:28px}.brand b{font-size:18px}.brand img{width:40px;height:40px}nav a{padding:9px 11px}}
+.sheet{padding:30px 22px}
+.sheet hr{border:0;border-top:1px solid var(--track);margin:24px 0}
+.sheet .note{margin:0}
