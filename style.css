@@ -168,3 +168,11 @@ strong{color:var(--bone)}
 .landing .inner .wm{grid-column:2;justify-self:center}
 .landing .inner .cta{grid-column:3;justify-self:end}
 @media (max-width:640px){.landing .inner .cta{display:none}.landing .inner{grid-template-columns:1fr}.landing .inner .wm{grid-column:1;font-size:20px}.hero h1{font-size:clamp(20px,6.9vw,30px)}}
+
+/* airy serif wordmark, back on the left */
+.wm{font:500 30px/1 'Newsreader',Georgia,serif;letter-spacing:-.01em;gap:.2em}
+.wm .wl{font:inherit}
+.wm .cone{width:.62em;height:.82em}
+.landing .inner{display:flex;justify-content:space-between}
+.landing .inner .wm{grid-column:auto;justify-self:auto}
+@media (max-width:640px){.landing .inner .cta{display:inline-block}.landing .inner{display:flex}.landing .inner .wm{font-size:26px}.landing .inner .cta{padding:9px 14px;font-size:13px;white-space:nowrap}}
