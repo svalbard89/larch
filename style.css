@@ -2,7 +2,7 @@
 @font-face{font-family:'Newsreader';font-weight:200 800;font-display:swap;src:url(fonts/newsreader.woff2) format('woff2')}
 @font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk.woff2) format('woff2')}
 @font-face{font-family:'Syne';font-weight:400 800;font-display:swap;src:url(fonts/syne.woff2) format('woff2')}
-:root{--bg:#0f1311;--card:#161b18;--rec:#1f2622;--bone:#ece8dd;--ash:#b6b8ac;--dim:#8d9387;--track:#2a322d;--warn:#E04826;--moss:#7c9a72;--moss2:#6a8862;--lichen:#b4b085}
+:root{--bg:#F5F2EB;--card:#FBF9F4;--rec:#E9E4D8;--bone:#1E201E;--ash:#4A4D47;--dim:#7B7A6F;--track:#DDD6C8;--warn:#B86B47;--moss:#4A6B4D;--moss2:#3d5a40;--lichen:#4A6B4D;--clay:#B86B47}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--ash);font:400 16px/1.65 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -138,3 +138,26 @@ header .wm{font-size:24px}
 .block h3{font-size:19px}
 nav a{border-radius:999px}
 .landing .inner{justify-content:space-between}.landing .inner .cta{margin-left:0}
+
+/* ---- warm-light editorial theme: stone, ink, moss, clay ---- */
+html,body.landing{background:var(--bg);color:var(--ash)}
+.topo{opacity:.2}
+.landing header.top{background:linear-gradient(rgba(245,242,235,.94),rgba(245,242,235,0));border-bottom:0}
+.wm,.wm .cone{color:var(--bone)}
+.btn,.cta,.landing .btn,.landing .cta{background:var(--moss)!important;color:#F5F2EB!important}
+.btn:hover,.cta:hover{background:var(--moss2)!important}
+.hero h1,.beta .big,h1,h2,.block h3{color:var(--bone)}
+.hero h1 em{color:var(--moss)}
+.label,.block .label{color:var(--clay)}
+.lead,.lead2{color:var(--bone)}
+.hero .lead{color:var(--ash)}
+.phones .phone{background:#2b2d29;border-color:#2b2d29;box-shadow:0 24px 50px rgba(30,32,30,.16)}
+.phones .mid{margin-top:-22px;max-width:292px;box-shadow:0 30px 60px rgba(30,32,30,.22)}
+.grid3>div{background:var(--card);border:1px solid var(--track)}
+.note{border-color:var(--track);background:var(--card)}
+footer{border-top-color:var(--track)}
+a{color:var(--bone)}
+strong{color:var(--bone)}
+@media (max-width:640px){.phones .mid{margin-top:0}}
+.topo{background-size:cover;background-position:left top;background-repeat:no-repeat}
+.wm .cone{width:.72em;height:.95em}
