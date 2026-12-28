@@ -37,12 +37,12 @@ body{font-variant-numeric:tabular-nums}
 
 .plan .in{border-radius:8px;border:1px solid var(--line)}
 
-/* Meet the maker: the caption and arrow sit above the photo, so the dark ink shows on the oat */
-.maker{padding:0 24px 104px}.maker .in{max-width:1112px;background:var(--mist2);border:1px solid var(--line);border-radius:8px;padding:40px 72px 56px 56px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:72px;align-items:center}
-.maker figure{position:relative;margin:0;padding-top:66px}.maker img{display:block;width:100%;height:auto;border-radius:6px}
-.maker figcaption{position:absolute;top:0;left:calc(52% + 108px);font:400 18px/1.3 News,Georgia,serif;white-space:nowrap}
-.maker svg{position:absolute;top:3px;left:calc(52% - 10px);width:108px;height:63px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.maker h2{font-size:clamp(32px,3.6vw,44px);margin-bottom:18px}.maker p{font-size:18px;line-height:1.6;text-wrap:pretty}
+/* Meet the maker: heading first, then the photo. The gold caption sits on the photo's dark trees, where it can be read */
+.maker{padding:0 24px 104px}.maker .in{max-width:1112px;background:var(--mist2);border:1px solid var(--line);border-radius:8px;padding:52px 72px 56px 56px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px 64px;align-items:center}.maker h2{grid-column:1/-1}
+.maker figure{position:relative;margin:0}.maker img{display:block;width:100%;height:auto;border-radius:6px}
+.maker figcaption{position:absolute;top:45%;left:5%;font:500 22px/1.05 News,Georgia,serif;color:var(--gold1);text-shadow:0 0 8px #000,0 0 3px #000}
+.maker svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold1);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.maker h2{font-size:clamp(32px,3.6vw,44px);margin:0}.maker p{font-size:18px;line-height:1.6;text-wrap:pretty;margin:0}
 
 /* The last invitation, now without a photo of its own */
 .view{border-radius:8px}.view:after{display:none}.view .say{position:static;width:auto;padding:64px 24px;align-items:center;text-align:center}
@@ -51,9 +51,9 @@ body{font-variant-numeric:tabular-nums}
 .doc .sheet{border-radius:8px;border:1px solid var(--line);background:var(--card)}.doc nav a{border-radius:7px}
 
 @media(max-width:820px){
- .hero .in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}.show{max-width:520px;padding-bottom:56px}.shot{width:92%}.ph.green{width:46%}
+ .hero .in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}.show{max-width:520px;padding-bottom:56px}.shot{width:92%}.ph.green{width:51%}
  .change{padding-top:72px}.plan .in,.view{border-radius:8px}
- .maker{padding-bottom:72px}.maker .in{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 28px 40px}.maker figure{max-width:340px}.maker figcaption{left:auto;right:0}.maker svg{left:calc(52% - 10px);width:calc(48% - 96px);height:63px}
+ .maker{padding-bottom:72px}.maker .in{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 28px 36px}.maker figure{max-width:380px}
  .view{max-width:none}.view .say{padding:48px 24px}
 }
 .nb{white-space:nowrap}.maker path{vector-effect:non-scaling-stroke}
@@ -64,3 +64,14 @@ body{font-variant-numeric:tabular-nums}
 /* Headlines in moss, not near-black */
 #top h1,#top h2{color:var(--pine)}#top .view h2{color:var(--cream)}
 .hero .under{margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+
+/* Hero phone: today's run, with its details open */
+.td{background:var(--pine);color:var(--cream);text-align:center;padding:calc(28*var(--u)) 0 0}.td .top{text-align:left;padding:0 calc(22*var(--u))}.td .wm,.td .wm b{color:var(--cream)}
+.td .date{padding-top:calc(58*var(--u));font-size:calc(17*var(--u));opacity:.85}.td>.ttl{font-size:calc(52*var(--u));padding-top:calc(4*var(--u))}
+.peb{position:relative;width:calc(236*var(--u));height:calc(216*var(--u));margin:calc(38*var(--u)) auto 0;color:var(--ink);transition:transform .18s ease-out}.peb.tap{transform:scale(.96)}
+.peb i{position:absolute;inset:0;background:var(--cream);border-radius:58% 42% 45% 55%/52% 48% 52% 48%;opacity:.12}.peb i:nth-child(2){inset:8%;opacity:.2}.peb i:nth-child(3){inset:16%;opacity:1}
+.peb div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.peb b{font-size:calc(31*var(--u));line-height:1.15}.peb small{font-size:calc(16*var(--u));color:var(--soft)}.peb u{font-size:calc(15*var(--u));font-weight:600;margin-top:calc(5*var(--u));text-underline-offset:.2em}
+.b1{display:block;width:calc(230*var(--u));margin:calc(52*var(--u)) auto 0;padding:calc(17*var(--u)) 0;border-radius:calc(9*var(--u));background:var(--cream);color:var(--ink);font-weight:600}.b1.b0{margin-top:calc(12*var(--u));background:none;color:var(--cream);box-shadow:inset 0 0 0 max(1px,calc(1.4*var(--u))) var(--cream)}
+.open .b1{opacity:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:calc(26*var(--u)) calc(30*var(--u)) calc(40*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;background:var(--card);color:var(--soft);text-align:left;font-size:calc(19*var(--u));line-height:1.5;transform:translateY(112%)}.open .sheet{transform:none}.sheet b{color:var(--ink);font-size:calc(24*var(--u))}.sheet .ttl{padding:0 0 calc(4*var(--u));color:var(--ink)}
+.ready .sheet{transition:transform .55s cubic-bezier(.22,1,.36,1)}.ready .b1{transition:opacity .3s}
