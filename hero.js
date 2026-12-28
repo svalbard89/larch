@@ -1,5 +1,16 @@
-/* The top of the home page: the green phone goes from 80 to 35 minutes, once, with slow movement around it. Nothing here is needed to read the page or join. */
+/* The top of the home page: the green phone goes from 80 to 35 minutes, once. Nothing here is needed to read the page or join. */
 (() => {
+  // The bar's join button steps aside while a bigger one is on screen
+  const bar = document.querySelector('.bar'), seen = new Set();
+  const big = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    bar.classList.toggle('quiet', seen.size > 0);
+  }, { rootMargin: '-68px 0px 0px' });
+  document.querySelectorAll('.btn').forEach(b => big.observe(b));
+  const edge = () => bar.classList.toggle('on', scrollY > 8);
+  edge();
+  addEventListener('scroll', edge, { passive: true });
+
   if (!document.documentElement.classList.contains('move')) return; // the page already shows 35 minutes
   const hero = document.querySelector('.hero'), green = hero.querySelector('.green'), change = green.querySelector('.b2');
 
@@ -18,22 +29,21 @@
   const view = new IntersectionObserver(([e]) => {
     clearTimeout(timer);
     if (e.isIntersecting) timer = setTimeout(() => {
+  // The bar's join button steps aside while a bigger one is on screen
+  const bar = document.querySelector('.bar'), seen = new Set();
+  const big = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    bar.classList.toggle('quiet', seen.size > 0);
+  }, { rootMargin: '-68px 0px 0px' });
+  document.querySelectorAll('.btn').forEach(b => big.observe(b));
+  const edge = () => bar.classList.toggle('on', scrollY > 8);
+  edge();
+  addEventListener('scroll', edge, { passive: true });
+
       view.disconnect();
       change.classList.add('tap');
       setTimeout(() => { change.classList.remove('tap'); green.classList.add('short'); }, 450);
     }, 2000);
   }, { threshold: .4 });
   view.observe(green);
-
-  // Hills drift a little as you scroll
-  const [a, b] = hero.querySelectorAll('.hill');
-  let due;
-  addEventListener('scroll', () => {
-    due = due || requestAnimationFrame(() => {
-      due = 0;
-      const s = Math.min(scrollY, hero.offsetHeight);
-      a.style.transform = `translate(${-s * .03}px,${s * .1}px)`;
-      b.style.transform = `translate(${s * .03}px,${s * .05}px)`;
-    });
-  }, { passive: true });
 })();
