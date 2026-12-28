@@ -5,73 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Larch Run: running plans that move with you</title>
 <meta name="description" content="Half and marathon running plans that change when life gets in the way. Short on time? Larch Run tells you what to do now. Join the free beta.">
-<meta name="theme-color" content="#fffcf5">
+<meta name="theme-color" content="#F5F2EB">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=21">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="move"</script>
+<link rel="stylesheet" href="warm.css?v=5">
 </head>
 <body>
-<main>
+<header class="bar"><div class="in"><a class="wm" href="#top"><b>larch</b> run</a><a class="join" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">Join the free beta</a></div></header>
+<main id="top">
 <section class="hero">
-  <i class="hill a"></i><i class="hill b"></i>
+  <div class="land" hidden><i class="hill"></i></div>
   <div class="in">
     <div class="say">
-      <p><span class="wm"><b>larch</b> run</span></p>
-      <h1>running plans that move with you</h1>
-      <p class="lead">Train for a faster half or marathon, even when life gets in the way. No&nbsp;noise, no&nbsp;bs.</p>
-      <a class="btn" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">join the free beta</a>
-      <p class="terms">Free during the beta · No&nbsp;card&nbsp;needed · Leave&nbsp;any&nbsp;time</p>
+      <h1>Running plans that move with <span class="u">you<svg viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C24 5 48 5 68 7c17 1.500 34 0 49-4"/></svg></span></h1>
+      <p class="lead">Personalised training plans to help you hit your goals, even when life gets in the&nbsp;way.</p>
+      <a class="btn" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">Join the free beta</a>
     </div>
     <div class="show">
-      <svg class="trail" viewBox="0 0 600 600" aria-hidden="true"><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="-60" x2="690" y1="0" y2="0"><stop stop-opacity="0"/><stop offset=".25"/><stop offset=".85"/><stop offset="1" stop-opacity="0"/></linearGradient><path stroke="url(#t)" d="M-60 610C40 655 190 660 300 622C392 590 420 520 368 512C318 506 300 584 384 616C480 650 610 610 690 500"/></svg>
-      <p class="vh">Two Larch screens. Today: an easy run of 12.3 km, about 80 minutes, which Larch cuts to 5 km when you only have 35. Plan: the same week, with Saturday now 5 km and still on track.</p>
-      <div class="pair">
-      <div class="ph green short" aria-hidden="true"><div class="scr">
-        <i class="h1"></i><i class="h2"></i><i class="h3"></i>
-        <span class="wm"><b>larch</b> run</span><span class="cog"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/></svg></span>
-        <p class="day">sat 26 dec</p><p class="kind">easy</p><p class="fit">now fits 35 min</p>
-        <div class="peb"><i class="r2"></i><i class="r1"></i><i class="p"></i><div class="num"><b class="roll"><span class="long">12.3 km</span><span class="cut">5 km</span></b><small class="roll"><span class="long">~80 min</span><span class="cut">~35 min</span></small><u>details</u></div></div>
-        <span class="b1">mark as done</span><span class="b2">change run</span>
-        <p class="tabs"><b>today</b><span>plan</span></p>
+      <p class="vh">This week's plan in Larch. Saturday's easy run changes from 12.3 km to 5 km when you're short on time, and the other runs stay the same.</p>
+      <img class="shot" src="shots/hero-trail.webp" width="1216" height="1280" alt="Two runners on a quiet gravel trail beside trees at dusk">
+      <div class="ph green short" aria-hidden="true"><div class="wk">
+        <p class="top"><span class="wm"><b>larch</b> run</span></p>
+        <p class="ttl">You're on track</p><span class="how">How we know ›</span>
+        <p class="week"><b>Week 10 of 18</b> 21–27 December</p>
+        <div class="sum"><span><b>2/4</b>runs</span><span><b class="roll"><span class="long">21/51</span><span class="cut">21/44</span></b>km</span><span><b>1:48–1:55</b>race estimate</span></div>
+        <div class="r t"><em>Mon</em><span class="q rest">Rest</span></div>
+        <div class="r "><em>Tue</em><span class="card"><span><b>Easy run</b><small>12.3 km</small></span><i class="tag easy done"></i></span></div>
+        <div class="r t"><em></em><span class="q str">Strength</span></div>
+        <div class="r t"><em>Wed</em><span class="q rest">Rest</span></div>
+        <div class="r "><em>Thu</em><span class="card"><span><b>Tempo run</b><small>8.6 km</small></span><i class="tag tempo done"></i></span></div>
+        <div class="r t"><em>Fri</em><span class="q str">Strength</span></div>
+        <div class="r b2"><em>Sat</em><span class="card"><span><b>Easy run</b><small><span class="roll"><span class="long">12.3 km</span><span class="cut">5 km</span></span></small></span><i class="tag easy"></i></span></div>
+        <div class="r "><em>Sun</em><span class="card"><span><b>Long run</b><small>17.9 km</small></span><i class="tag tempo"></i></span></div>
+        <p class="tb"><span>Today</span><b>Plan</b></p>
       </div></div>
-      <div class="ph sched" aria-hidden="true"><div class="scr"><img src="shots/plan.webp" width="640" height="1280" alt=""><img class="cut" src="shots/plan-after.webp" width="640" height="1280" alt=""></div></div>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="change">
   <div class="in">
-    <h2>life happens. change the run.</h2>
+    <h2>Can't stick to the plan? Change it</h2>
     <ol>
-      <li><img class="phone" src="shots/change.webp" width="640" height="1280" alt="Change run list: short on time, move it, skip it, something hurts, I am unwell" loading="lazy"><p>Say you're short on time.</p></li>
-      <li><img class="phone" src="shots/short.webp" width="640" height="1280" alt="Do 5 km easy, about 35 minutes, with two buttons: use this, or keep the full run" loading="lazy"><p>See what to do instead.</p></li>
-      <li><img class="phone" src="shots/after.webp" width="640" height="1280" alt="Today now shows easy, 5 km, about 35 minutes" loading="lazy"><p>Go and run.</p></li>
+      <li><p>Say you're short on time.</p><div class="ui" role="img" aria-label="A list of choices: short on time, move to another day, skip it, hurt or unwell. Short on time is tapped."><span class="row pick">Short on time<i>›</i></span><span class="row">Move to another day<i>›</i></span><span class="row">Skip it<i>›</i></span><span class="row">Hurt or unwell<i>›</i></span></div></li>
+      <li><p>See what to do instead.</p><div class="ui" role="img" aria-label="Do 5 km easy, about 35 minutes. Use this is tapped, instead of keep the full run."><b class="do">Do 5 km easy, about 35&nbsp;min.</b><span class="use pick">Use this</span><span class="keep">Keep the full run</span></div></li>
+      <li><p>Today's run is updated.</p><div class="ui now" role="img" aria-label="Today changes from 12.3 km, about 80 minutes, to 5 km, about 35 minutes"><div class="stone"><i></i><i></i><i></i><div><b class="roll"><span class="long">12.3 km</span><span class="cut">5 km</span></b><small class="roll"><span class="long">~80 min</span><span class="cut">~35 min</span></small></div></div></div></li>
     </ol>
   </div>
 </section>
 
 <section class="plan">
-  <div class="in">
-    <img class="phone" src="shots/log.webp" width="640" height="1280" alt="How was it? Felt easy, just right or hard" loading="lazy">
+  <div class="in panel">
     <div class="say">
-      <h2>two taps and it's logged.</h2>
+      <h2>Why Larch Run?</h2>
       <ul>
-        <li>Two screens: today and your plan.</li>
-        <li>No watch needed.</li>
-        <li>No chatbot. No social feed.</li>
+        <li><b>Built around you</b>Your goal, your days and how far you run now.</li>
+        <li><b>Two taps to log a run</b>No watch needed.</li>
+        <li><b>Missed a run?</b>It won't be piled on later.</li>
+        <li><b>No AI coach</b>No chatbot and no social feed either.</li>
       </ul>
     </div>
   </div>
 </section>
 
+<section class="maker">
+  <div class="in">
+    <figure>
+      <figcaption>serious face</figcaption>
+      <svg viewBox="0 0 110 64" preserveAspectRatio="none" aria-hidden="true"><path d="M106 13C86 5 58 6 39 17 24 26 16 38 13 55"/><path d="M4 45c3 4 6 7 9 11 4-4 8-7 13-9"/></svg>
+      <img src="shots/maker.webp" width="1000" height="1000" alt="James mid-race in a running club T-shirt, looking serious" loading="lazy">
+    </figure>
+    <div>
+      <h2>Built by a runner</h2>
+      <p>I'm James—a dad of two with a full-time job who's trying to get faster without burning out. I kept getting buried by apps that panicked when I missed a Tuesday run or drowned me in graphs I didn't ask for. So I built Larch for my own training first: plans that bend around real life. If it helps you stay consistent, I'd love your feedback in the <span class="nb">two-week</span> beta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trail">
+  <div class="in">
+    <div class="view">
+      <div class="say">
+        <h2>Training for a race or time?</h2>
+        <a class="btn" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">Join the free beta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="in">
+    <h2>Questions</h2>
+    <details><summary>What can I train for?</summary><p>A 5K, 10K, half marathon or marathon. You can aim for a time or just to finish.</p></details>
+    <details><summary>Is it for beginners?</summary><p>Yes. If you can't run for 10 minutes yet, you'll start with a mix of running and walking, building up to a 5K.</p></details>
+    <details><summary>Do I need a watch?</summary><p>No. You log each run in the app. Larch doesn't connect to watches yet.</p></details>
+    <details><summary>Who makes my plan?</summary><p>Larch builds it from set training rules and your answers. There's no AI coach making it up as it goes.</p></details>
+    <details><summary>What does it cost?</summary><p>The beta is free. We haven't set a price for after that.</p></details>
+    <details><summary>When can I start?</summary><p>We're starting with a small group, and we'll email you when there's a place.</p></details>
+  </div>
+</section>
+
 <section class="end">
   <div class="in">
-    <h2>training for a half or a marathon?</h2>
-    <a class="btn" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">join the free beta</a>
-    <p class="lead">We'll start with a small group and email you when there's a place.</p>
     <div class="fine">
       <p>We'll use your details only to invite you to the beta and send updates about it. We will never share or sell your details. <a href="privacy/">Privacy notice</a>.</p>
       <p>Larch Run gives training guidance, not medical advice. If something hurts, stop and see a qualified professional.</p>
@@ -79,7 +118,7 @@
   </div>
 </section>
 </main>
-<script src="hero.js?v=2"></script>
+<script src="hero.js?v=18"></script>
 <script async src="https://tally.so/widgets/embed.js"></script>
 </body>
 </html>
