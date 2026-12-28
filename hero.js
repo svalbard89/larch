@@ -24,7 +24,6 @@
     }, 2000);
   }, { threshold: .4 });
   view.observe(green);
-  new IntersectionObserver(([e]) => hero.classList.toggle('away', !e.isIntersecting)).observe(hero);
 
   // Hills drift a little as you scroll
   const [a, b] = hero.querySelectorAll('.hill');

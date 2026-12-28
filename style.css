@@ -67,12 +67,9 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.btn:focus-vis
  .move .hero h1 .w>span{animation:up16 .8s var(--d,0s) cubic-bezier(.22,1,.36,1) backwards}
  .move .hero .lead,.move .hero .btn{animation:up10 .8s .25s cubic-bezier(.22,1,.36,1) backwards}
  .move .ph .scr,.move .ph:after{animation:up24 1s .15s cubic-bezier(.22,1,.36,1) backwards}.move .sched .scr,.move .sched:after{animation-delay:.3s}
- .move .peb .r1,.move .peb .r2{animation:breathe 7s ease-in-out infinite}
- .move .hero.away *{animation-play-state:paused}
 }
 .move .hero .terms{animation:fade .8s .5s backwards}.move .trail{animation:fade 1.6s .9s backwards}
 @keyframes fade{from{opacity:0}}@keyframes up16{from{transform:translateY(16px);opacity:0}}@keyframes up10{from{transform:translateY(10px);opacity:0}}@keyframes up24{from{transform:translateY(24px);opacity:0}}
-@keyframes breathe{50%{scale:1.06}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
 
 .change{background:radial-gradient(ellipse 110% 44% at 16% 104%,var(--mist2) 99.8%,transparent 100%),var(--mist1);padding:104px 0 112px}
