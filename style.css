@@ -17,8 +17,8 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.btn:focus-vis
 .phone{display:block;width:100%;height:auto;border-radius:11%/5.5%;box-shadow:0 0 0 6px var(--night)}
 
 /* The app's hills: flat curves, nothing else */
-.hero{position:relative;overflow:hidden;color:var(--mist1);background:var(--forest)}
-.hill{position:absolute;border-radius:50%;will-change:transform}.hill.a{left:-98%;width:240%;top:48%;height:112%;background:var(--fern)}.hill.b{left:-7%;width:190%;top:70%;height:68%;background:var(--pine)}
+.hero{position:relative;overflow:hidden;color:var(--ink);background:var(--cream)}.hero .btn{background:var(--pine);color:var(--cream)}.hero .btn:focus-visible{outline-color:var(--forest)}
+.hill{position:absolute;border-radius:50%;will-change:transform}.hill.a{left:-98%;width:240%;top:85%;height:60%;background:var(--gold1)}.hill.b{left:-7%;width:190%;top:90%;height:40%;background:var(--gold2)}
 .hero .in{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;min-height:min(100svh,860px);padding-top:48px;padding-bottom:56px}
 .hero h1{margin:44px 0 32px}.hero .lead{max-width:25em;margin-bottom:32px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -58,8 +58,8 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.btn:focus-vis
 .sched img{width:100%;height:100%;display:block}.sched .cut{opacity:0;transition:opacity 1s .5s}.short+.sched .cut{opacity:1}
 
 /* One quiet trail behind the phones */
-.trail{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;fill:none;stroke-width:2;stroke-linecap:round;opacity:.45;pointer-events:none;transform:scaleX(-1)}.trail stop{stop-color:var(--gold1)}
-.terms{text-wrap:balance;margin-top:22px;font-size:13px;opacity:.75}
+.trail{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;fill:none;stroke-width:2;stroke-linecap:round;opacity:.45;pointer-events:none;transform:scaleX(-1)}.trail stop{stop-color:var(--forest)}
+.terms{text-wrap:balance;margin-top:22px;font-size:13px;opacity:.8}
 
 /* Movement: slow, only position, size and fading. hero.js marks the page "move" unless the device asks for less motion */
 .move .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}.move .hero h1 .w>span{display:inline-block}
