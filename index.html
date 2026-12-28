@@ -10,10 +10,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="move"</script>
 </head>
 <body>
 <main>
 <section class="hero">
+  <i class="hill a"></i><i class="hill b"></i>
   <div class="in">
     <div class="say">
       <p><span class="wm"><b>larch</b> run</span></p>
@@ -21,9 +23,27 @@
       <p class="lead">Got 35 minutes instead of 80? Larch tells you what to do now.</p>
       <a class="btn" href="https://tally.so/r/e5AA7o" data-tally-open="e5AA7o" data-tally-layout="modal" data-tally-width="520" data-tally-hide-title="1" data-tally-overlay="1">join the free beta</a>
     </div>
-    <div class="pair">
-      <img class="phone back" src="shots/tempo.webp" width="640" height="1280" alt="Larch on a key day: tempo, 8.6 km, about 50 minutes">
-      <img class="phone" src="shots/today.webp" width="640" height="1280" alt="Larch on an easy day: easy, 12.3 km, about 80 minutes, with two buttons, mark as done and change run">
+    <div class="show">
+      <p class="vh">Two Larch screens. A tempo run: 8.6 km, about 50 minutes. An easy run: 12.3 km, about 80 minutes, which Larch cuts to 5 km when you only have 35.</p>
+      <div class="pair">
+      <div class="ph gold" aria-hidden="true"><div class="scr">
+        <i class="h1"></i><i class="h2"></i><i class="h3"></i>
+        <span class="wm"><b>larch</b> run</span><span class="cog"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/></svg></span>
+        <p class="day">thu 24 dec</p><p class="kind">tempo</p><p class="sub">25 min steady-hard at 5:26 /km. Warm up and cool down 2 km easy.</p>
+        <div class="peb"><i class="r2"></i><i class="r1"></i><i class="p"></i><div class="num"><b>8.6 km</b><small>~50 min</small><u>details</u></div></div>
+        <span class="b1">mark as done</span><span class="b2">change run</span>
+        <p class="tabs"><b>today</b><span>plan</span></p>
+      </div></div>
+      <div class="ph green short" aria-hidden="true"><div class="scr">
+        <i class="h1"></i><i class="h2"></i><i class="h3"></i>
+        <span class="wm"><b>larch</b> run</span><span class="cog"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/></svg></span>
+        <p class="day">sat 26 dec</p><p class="kind">easy</p><p class="fit">now fits 35 min</p>
+        <div class="peb"><i class="r2"></i><i class="r1"></i><i class="p"></i><div class="num"><b class="roll"><span class="long">12.3 km</span><span class="cut">5 km</span></b><small class="roll"><span class="long">~80 min</span><span class="cut">~35 min</span></small><u>details</u></div></div>
+        <span class="b1">mark as done</span><span class="b2">change run</span>
+        <p class="tabs"><b>today</b><span>plan</span></p>
+      </div></div>
+      </div>
+      <div class="pick" role="group" aria-label="How long have you got?" hidden><button type="button" aria-pressed="false">80 min</button><button type="button" aria-pressed="true">35 min</button></div>
     </div>
   </div>
 </section>
@@ -65,6 +85,7 @@
   </div>
 </section>
 </main>
+<script src="hero.js"></script>
 <script async src="https://tally.so/widgets/embed.js"></script>
 </body>
 </html>
