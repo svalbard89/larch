@@ -65,13 +65,13 @@ body{font-variant-numeric:tabular-nums}
 #top h1,#top h2{color:var(--pine)}#top .view h2{color:var(--cream)}
 .hero .under{margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
 
-/* Hero phone: today's run, with its details open */
-.td{background:var(--pine);color:var(--cream);text-align:center;padding:calc(28*var(--u)) 0 0}.td .top{text-align:left;padding:0 calc(22*var(--u))}.td .wm,.td .wm b{color:var(--cream)}
-.td .date{padding-top:calc(58*var(--u));font-size:calc(17*var(--u));opacity:.85}.td>.ttl{font-size:calc(52*var(--u));padding-top:calc(4*var(--u))}
-.peb{position:relative;width:calc(236*var(--u));height:calc(216*var(--u));margin:calc(38*var(--u)) auto 0;color:var(--ink);transition:transform .18s ease-out}.peb.tap{transform:scale(.96)}
-.peb i{position:absolute;inset:0;background:var(--cream);border-radius:58% 42% 45% 55%/52% 48% 52% 48%;opacity:.12}.peb i:nth-child(2){inset:8%;opacity:.2}.peb i:nth-child(3){inset:16%;opacity:1}
-.peb div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.peb b{font-size:calc(31*var(--u));line-height:1.15}.peb small{font-size:calc(16*var(--u));color:var(--soft)}.peb u{font-size:calc(15*var(--u));font-weight:600;margin-top:calc(5*var(--u));text-underline-offset:.2em}
-.b1{display:block;width:calc(230*var(--u));margin:calc(52*var(--u)) auto 0;padding:calc(17*var(--u)) 0;border-radius:calc(9*var(--u));background:var(--cream);color:var(--ink);font-weight:600}.b1.b0{margin-top:calc(12*var(--u));background:none;color:var(--cream);box-shadow:inset 0 0 0 max(1px,calc(1.4*var(--u))) var(--cream)}
-.open .b1{opacity:0}
-.sheet{position:absolute;left:0;right:0;bottom:0;padding:calc(26*var(--u)) calc(30*var(--u)) calc(40*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;background:var(--card);color:var(--soft);text-align:left;font-size:calc(19*var(--u));line-height:1.5;transform:translateY(112%)}.open .sheet{transform:none}.sheet b{color:var(--ink);font-size:calc(24*var(--u))}.sheet .ttl{padding:0 0 calc(4*var(--u));color:var(--ink)}
-.ready .sheet{transition:transform .55s cubic-bezier(.22,1,.36,1)}.ready .b1{transition:opacity .3s}
+/* Hero phone: the kind of run in the circle, everything else once, in the card below */
+.td{background:var(--pine);color:var(--cream);padding:calc(30*var(--u)) 0 0}.td .top{padding:0 calc(28*var(--u))}.td .wm,.td .wm b{color:var(--cream)}
+.peb{position:relative;display:grid;place-items:center;width:calc(312*var(--u));height:calc(288*var(--u));margin:calc(78*var(--u)) auto 0}
+.peb i{position:absolute;inset:0;background:var(--cream);border-radius:58% 42% 45% 55%/52% 48% 52% 48%;opacity:.1}.peb i:nth-child(2){inset:8%;opacity:.18}.peb i:nth-child(3){inset:16%;opacity:1}
+.peb b{position:relative;font:600 calc(68*var(--u))/1 News,Georgia,serif;letter-spacing:-.02em;color:var(--pine);padding-bottom:calc(6*var(--u))}
+.sheet{position:absolute;inset:auto 0 0;padding:calc(34*var(--u)) calc(32*var(--u)) calc(44*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;background:var(--card);color:var(--soft);font-size:calc(22*var(--u));line-height:1.55}.sheet b{color:var(--ink);font-size:calc(29*var(--u))}
+/* Headline: room for the tails of g, p and y, and a clear gap above the gold line */
+.hero h1{line-height:1.08;margin-bottom:34px}.hero .u svg{bottom:-.25em}
+@media(max-width:520px){.sheet{padding:calc(32*var(--u)) calc(28*var(--u)) calc(42*var(--u));font-size:calc(25*var(--u));line-height:1.5}.sheet b{font-size:calc(32*var(--u))}.peb{margin-top:calc(64*var(--u))}}
+@media(max-width:350px){.hero h1{font-size:42px}}
