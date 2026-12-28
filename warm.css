@@ -63,3 +63,4 @@ body{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){.move .u svg{animation:draw .6s 1s ease-out backwards}}@keyframes draw{from{clip-path:inset(-60% 105% -60% -5%)}to{clip-path:inset(-60% -5% -60% -5%)}}
 /* Headlines in moss, not near-black */
 #top h1,#top h2{color:var(--pine)}#top .view h2{color:var(--cream)}
+.hero .under{margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
