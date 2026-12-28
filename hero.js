@@ -1,18 +1,7 @@
-/* The top of the home page: the 80 to 35 minute change, and slow movement around it. Nothing here is needed to read the page or join. */
+/* The top of the home page: the green phone goes from 80 to 35 minutes, once, with slow movement around it. Nothing here is needed to read the page or join. */
 (() => {
-  const hero = document.querySelector('.hero'), green = hero.querySelector('.green'), pick = hero.querySelector('.pick');
-  const [full, less] = pick.children, move = document.documentElement.classList.contains('move');
-  let timer, seen;
-  const set = short => {
-    green.classList.toggle('short', short);
-    full.setAttribute('aria-pressed', !short); less.setAttribute('aria-pressed', short);
-  };
-  const choose = short => { clearTimeout(timer); seen = true; set(short); };
-  full.onclick = () => choose(false);
-  less.onclick = () => choose(true);
-  green.querySelector('.b2').onclick = () => choose(!green.classList.contains('short'));
-  pick.hidden = false;
-  if (!move) return; // the page already shows 35 minutes
+  if (!document.documentElement.classList.contains('move')) return; // the page already shows 35 minutes
+  const hero = document.querySelector('.hero'), green = hero.querySelector('.green'), change = green.querySelector('.b2');
 
   // Headline: each word sits behind a mask, and words on the same line rise together
   const h1 = hero.querySelector('h1'), words = h1.textContent.split(' ');
@@ -21,34 +10,31 @@
   let line = -1, top;
   h1.querySelectorAll('.w').forEach(w => { if (w.offsetTop !== top) { top = w.offsetTop; line++; } w.style.setProperty('--d', line * .12 + 's'); });
 
-  // Start at 80 minutes, then change to 35 two seconds after the phone is in view, once
-  set(false);
-  green.offsetWidth; // settle at 80 minutes before any change is allowed to glide
+  // Start at 80 minutes. Two seconds after the phone is in view, "change run" is pressed and it becomes 35, once
+  green.classList.remove('short');
+  green.offsetWidth; // settle at 80 minutes before the change is allowed to glide
   green.classList.add('ready');
-  new IntersectionObserver(([e]) => {
-    if (seen) return;
+  let timer;
+  const view = new IntersectionObserver(([e]) => {
     clearTimeout(timer);
-    if (e.isIntersecting) timer = setTimeout(() => choose(true), 2000);
-  }, { threshold: .4 }).observe(green);
+    if (e.isIntersecting) timer = setTimeout(() => {
+      view.disconnect();
+      change.classList.add('tap');
+      setTimeout(() => { change.classList.remove('tap'); green.classList.add('short'); }, 450);
+    }, 2000);
+  }, { threshold: .4 });
+  view.observe(green);
   new IntersectionObserver(([e]) => hero.classList.toggle('away', !e.isIntersecting)).observe(hero);
 
-  // Hills drift as you scroll; the phones lean gently away from each other with the mouse
-  const [a, b] = hero.querySelectorAll('.hill'), phones = hero.querySelectorAll('.ph');
-  let due, tx = 0, ty = 0, x = 0, y = 0;
-  const frame = () => {
-    due = 0;
-    const s = Math.min(scrollY, hero.offsetHeight);
-    a.style.transform = `translate(${-s * .03}px,${s * .1}px)`;
-    b.style.transform = `translate(${s * .03}px,${s * .05}px)`;
-    x += (tx - x) * .07; y += (ty - y) * .07;
-    phones[0].style.transform = `translate(${x * 6}px,${y * 6}px)`;
-    phones[1].style.transform = `translate(${-x * 6}px,${-y * 6}px)`;
-    if (Math.abs(tx - x) + Math.abs(ty - y) > .005) ask();
-  };
-  const ask = () => { due = due || requestAnimationFrame(frame); };
-  addEventListener('scroll', ask, { passive: true });
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    hero.addEventListener('mousemove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; ask(); });
-    hero.addEventListener('mouseleave', () => { tx = ty = 0; ask(); });
-  }
+  // Hills drift a little as you scroll
+  const [a, b] = hero.querySelectorAll('.hill');
+  let due;
+  addEventListener('scroll', () => {
+    due = due || requestAnimationFrame(() => {
+      due = 0;
+      const s = Math.min(scrollY, hero.offsetHeight);
+      a.style.transform = `translate(${-s * .03}px,${s * .1}px)`;
+      b.style.transform = `translate(${s * .03}px,${s * .05}px)`;
+    });
+  }, { passive: true });
 })();
