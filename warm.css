@@ -40,7 +40,7 @@ body{font-variant-numeric:tabular-nums}
 /* Meet the maker: heading first, then the photo. The gold caption sits on the photo's dark trees, where it can be read */
 .maker{padding:0 24px 104px}.maker .in{max-width:1112px;background:var(--mist2);border:1px solid var(--line);border-radius:8px;padding:52px 72px 56px 56px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px 64px;align-items:center}.maker h2{grid-column:1/-1}
 .maker figure{position:relative;margin:0}.maker img{display:block;width:100%;height:auto;border-radius:6px}
-.maker figcaption{position:absolute;top:45%;left:5%;font:500 22px/1.05 News,Georgia,serif;color:var(--gold1);text-shadow:0 0 8px #000,0 0 3px #000}
+.maker figcaption{position:absolute;top:51.5%;left:6%;transform:rotate(-7deg);font:700 18px/1.05 News,Georgia,serif;color:var(--gold1);text-shadow:0 0 8px #000,0 0 3px #000}
 .maker svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold1);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .maker h2{font-size:clamp(32px,3.6vw,44px);margin:0}.maker p{font-size:18px;line-height:1.6;text-wrap:pretty;margin:0}
 
