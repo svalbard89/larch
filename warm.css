@@ -89,3 +89,6 @@ body{font-variant-numeric:tabular-nums}
 /* "Why Larch Run?" straight after the top, as a plain row with no box */
 .plan{padding-top:88px;padding-bottom:0}.plan .in{background:none;border:0;padding:0}.plan ul{grid-template-columns:repeat(4,1fr);max-width:none;gap:32px 40px;font-size:17px}.plan li b{font-size:20px}.change{padding-top:96px}
 @media(max-width:820px){.plan{padding-top:64px}.plan ul{grid-template-columns:minmax(0,1fr)}.change{padding-top:64px}}
+/* bar button: a 44px tap area without making the pill bigger; headings line up with their text on phones */
+.join{position:relative}.join:after{content:"";position:absolute;inset:-4px 0}
+@media(max-width:820px){.change h2{text-align:left}}
