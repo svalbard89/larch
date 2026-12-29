@@ -16,15 +16,8 @@
 
   // Headline: each word sits behind a mask, and words on the same line rise together
   const h1 = hero.querySelector('h1'), words = h1.textContent.split(' ');
-  const mark = h1.querySelector('.u svg'); // the hand-drawn line under the last word
   h1.setAttribute('aria-label', h1.textContent);
   h1.innerHTML = words.map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
-  if (mark) {
-    const u = document.createElement('span'), last = h1.lastElementChild;
-    u.className = 'u';
-    last.replaceWith(u);
-    u.append(last, mark);
-  }
   let line = -1, top;
   h1.querySelectorAll('.w').forEach(w => { if (w.offsetTop !== top) { top = w.offsetTop; line++; } w.style.setProperty('--d', line * .12 + 's'); });
 
