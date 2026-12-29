@@ -128,18 +128,6 @@ body{font-variant-numeric:tabular-nums}
 @supports(interpolate-size:allow-keywords){.faq details{interpolate-size:allow-keywords}.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .28s ease,content-visibility .28s allow-discrete}.faq details[open]::details-content{block-size:auto}}
 }
 
-/* steps you can try: tap "Short on time", then "Use this" */
-.change .try{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:7px;border:1.5px solid var(--pine);background:none;color:var(--pine);font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}
-.change .try[hidden]{display:none}
-.change .try:active{transform:scale(.97)}
-.change .try:disabled{cursor:default}
-.change ol[data-s] li,.change ol[data-s] s,.change ol[data-s] b{transition:opacity .35s ease,text-decoration-color .35s ease}
-.change ol[data-s="0"] li:nth-child(n+2){opacity:.38}
-.change ol[data-s="0"] li:first-child .try,.change ol[data-s="1"] li:last-child .try{background:var(--pine);color:var(--page)}
-.change ol[data-s="0"] .n,.change ol[data-s="1"] .n,.change ol[data-s="0"] li b,.change ol[data-s="1"] li b{display:none}
-.change ol[data-s="0"] s,.change ol[data-s="1"] s{text-decoration:none;color:var(--ink);font-weight:600}
-@media(prefers-reduced-motion:reduce){.change ol[data-s] li{transition:none}}
-
 /* Duna-inspired (James 29 Dec): header button always there, a mark by the name, icons on the cards, a softer green closing block */
 .bar.quiet .join{opacity:1;visibility:visible}
 .bar .wm{display:inline-flex;align-items:center;gap:9px}

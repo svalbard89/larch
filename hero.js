@@ -22,7 +22,7 @@
   h1.querySelectorAll('.w').forEach(w => { if (w.offsetTop !== top) { top = w.offsetTop; line++; } w.style.setProperty('--d', line * .12 + 's'); });
 
   // Steps 1, 2, 3 each appear once, in order, a beat apart. Jumping past one still shows it
-  const steps = []; // the steps are now tapped through by the visitor, so they no longer appear on a timer
+  const steps = [...document.querySelectorAll('.change li')];
   let next = 0, free = 0;
   steps.forEach(s => s.classList.add('wait'));
   const seq = new IntersectionObserver(es => es.forEach(e => {
@@ -30,16 +30,9 @@
     seq.unobserve(e.target);
     for (const last = steps.indexOf(e.target); next <= last; next++) {
       const s = steps[next], at = Math.max(performance.now(), free);
-      free = at + 1900;
+      free = at + 2800;
       setTimeout(() => { s.classList.add('go'); s.offsetWidth; s.classList.remove('wait'); }, at - performance.now());
     }
   }), { threshold: .4 });
   steps.forEach(s => seq.observe(s));
 })();
-
-/* the three steps can be tried: tap "Short on time", then "Use this" */
-(function(){var ol=document.querySelector('.change ol');if(!ol)return;var b=ol.querySelectorAll('.try');if(b.length<2)return;
-function set(s){ol.setAttribute('data-s',s);b[0].disabled=s!=0;b[1].disabled=s==0;b[1].textContent=s==2?'Start again':'Use this'}
-b[0].hidden=b[1].hidden=false;set(0);
-b[0].addEventListener('click',function(){set(1)});
-b[1].addEventListener('click',function(){set(ol.getAttribute('data-s')=='1'?2:0)});})();
