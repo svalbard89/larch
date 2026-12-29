@@ -30,7 +30,7 @@
     seq.unobserve(e.target);
     for (const last = steps.indexOf(e.target); next <= last; next++) {
       const s = steps[next], at = Math.max(performance.now(), free);
-      free = at + 2800;
+      free = at + 2200;
       setTimeout(() => { s.classList.add('go'); s.offsetWidth; s.classList.remove('wait'); }, at - performance.now());
     }
   }), { threshold: .4 });
