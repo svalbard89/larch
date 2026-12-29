@@ -12,9 +12,9 @@ body{font-variant-numeric:tabular-nums}
 /* Hero: the trail photo with one phone set off its corner */
 .land[hidden]{display:none}.hero{color:var(--ink)}
 .hero .in{grid-template-columns:1fr 1.12fr;gap:56px;min-height:0;padding-top:40px}.hero .say{padding-bottom:0}.hero h1{margin-bottom:26px}.hero .lead{color:var(--soft)}
-.show{align-self:center;max-width:none;padding:0 0 64px;margin:0}
-.shot{display:block;width:88%;height:auto;border-radius:8px}
-.ph.green{position:absolute;right:7px;bottom:0;width:43%}
+.show{align-self:center;max-width:none;padding:0 0 72px;margin:0}
+.shot{display:block;width:100%;height:auto;border-radius:8px}
+.ph.green,.ph.plan2{position:absolute;width:43%}.ph.green{right:4%;bottom:0}.ph.plan2{left:5%;top:7%}
 .wk{--u:calc(100cqw/390);position:absolute;inset:0;overflow:hidden;border-radius:calc(43*var(--u));background:var(--app);color:var(--ink);font-size:calc(17*var(--u));line-height:1.25;padding:calc(28*var(--u)) calc(16*var(--u)) 0;-webkit-user-select:none;user-select:none}
 .wk p{margin:0}.wk .wm{font-size:calc(20*var(--u));color:var(--pine)}.wk .wm b{color:var(--ink)}
 .ttl{font:500 calc(38*var(--u))/1.1 News,Georgia,serif;letter-spacing:-.02em;padding-top:calc(24*var(--u))}
@@ -51,7 +51,7 @@ body{font-variant-numeric:tabular-nums}
 .doc .sheet{border-radius:8px;border:1px solid var(--line);background:var(--card)}.doc nav a{border-radius:7px}
 
 @media(max-width:820px){
- .hero .in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}.show{max-width:520px;padding-bottom:56px}.shot{width:92%}.ph.green{width:51%}
+ .hero .in{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}.show{max-width:520px;padding-bottom:72px}.ph.green,.ph.plan2{width:45%}.ph.green{right:3%}.ph.plan2{left:3%}
  .change{padding-top:72px}.plan .in,.view{border-radius:8px}
  .maker{padding-bottom:72px}.maker .in{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 28px 36px}.maker figure{max-width:380px}
  .view{max-width:none}.view .say{padding:48px 24px}
@@ -72,3 +72,6 @@ body{font-variant-numeric:tabular-nums}
 .hero h1{line-height:1.08;margin-bottom:26px}
 @media(max-width:520px){.sheet{padding:calc(32*var(--u)) calc(28*var(--u)) calc(42*var(--u));font-size:calc(25*var(--u));line-height:1.5}.sheet b{font-size:calc(32*var(--u))}.peb{margin-top:calc(64*var(--u))}}
 @media(max-width:350px){.hero h1{font-size:42px}}
+/* the two phones at the top: the plan, and a long run in the key-run gold */
+.lng .td{background:var(--gold1)}.lng .wm,.lng .wm b{color:var(--ink)}.lng .peb i{opacity:.2}.lng .peb i:nth-child(2){opacity:.38}.lng .peb i:nth-child(3){opacity:1}.lng .peb b{font-size:calc(43*var(--u))}
+.q.str:before{background:var(--bark)}.q.rest:before{border-radius:50%;width:calc(8*var(--u));height:calc(8*var(--u));margin:0 calc(2*var(--u))}
