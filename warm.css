@@ -121,3 +121,9 @@ body{font-variant-numeric:tabular-nums}
 .change li+li:after{opacity:.4;top:50%;translate:0 -50%}
 .maker .txt{align-self:start}
 @media(max-width:820px){.change li+li:after{top:-10px;translate:none}.change li{padding-bottom:38px}}
+/* questions open smoothly and the plus turns; off when the device asks for less motion */
+@media(prefers-reduced-motion:no-preference){
+.faq summary:after{transition:rotate .25s ease}
+.faq [open] summary:after{content:"+";rotate:45deg}
+@supports(interpolate-size:allow-keywords){.faq details{interpolate-size:allow-keywords}.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .28s ease,content-visibility .28s allow-discrete}.faq details[open]::details-content{block-size:auto}}
+}
