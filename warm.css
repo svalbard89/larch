@@ -79,3 +79,4 @@ body{font-variant-numeric:tabular-nums}
 /* top: "you" in italic, and a small outlined join button that is always in the bar */
 .hero h1 em{font-family:NewsYou,News,Georgia,serif;font-style:italic}.move .hero h1 .w:has(em){padding:0 .1em .2em .2em;margin:0 -.1em -.2em -.2em}
 .join{background:none;box-shadow:inset 0 0 0 1.5px var(--pine);color:var(--pine);border-radius:99px;padding:9px 16px;font-size:15px}
+.hero .under{font-size:14px}
