@@ -114,3 +114,6 @@ body{font-variant-numeric:tabular-nums}
 .maker .txt p+p{margin-top:18px}
 .join{background:var(--gold1);box-shadow:none;color:#1F221E}
 .view .or{margin:14px 0 0;font-size:21px;line-height:1.4;color:var(--mist2);max-width:26em;text-wrap:balance}@media(max-width:820px){.view .or{font-size:18px}}
+/* race photo shown full length */
+.maker .in{grid-template-columns:340px minmax(0,1fr)}.maker figcaption{top:32.5%;left:3%}
+@media(max-width:820px){.maker .in{grid-template-columns:minmax(0,1fr)}.maker figure{max-width:300px}}
