@@ -80,3 +80,12 @@ body{font-variant-numeric:tabular-nums}
 .hero h1 em{font-family:NewsYou,News,Georgia,serif;font-style:italic}.move .hero h1 .w:has(em){padding:0 .1em .2em .2em;margin:0 -.1em -.2em -.2em}
 .join{background:none;box-shadow:inset 0 0 0 1.5px var(--pine);color:var(--pine);border-radius:99px;padding:9px 16px;font-size:15px}
 .hero .under{font-size:14px}
+/* the three steps in words, no mock screens */
+.change ol{gap:0;margin-top:52px}.change li{text-align:left;padding:4px 40px 8px;border-left:1px solid var(--line)}.change li:first-child{border:0;padding-left:0}
+.change li:before{margin:0 0 22px;width:36px;height:36px;font-size:17px}.change li+li:after{display:none}
+.change h3{font:500 30px/1.15 News,Georgia,serif;letter-spacing:-.02em;color:var(--pine);margin:0 0 10px}
+.change li p{font-size:19px;font-weight:400;line-height:1.45;color:var(--soft);margin:0}.change li p b{color:var(--ink)}.change li s{text-decoration-thickness:1.5px}
+@media(max-width:820px){.change ol{margin-top:36px;gap:0}.change li{border:0;border-top:1px solid var(--line);padding:24px 0 26px 56px}.change li:first-child{border:0;padding-left:56px}.change li:before{position:absolute;left:0;top:26px;margin:0}.change li:first-child:before{top:26px}.change h3{font-size:26px}}
+/* "Why Larch Run?" straight after the top, as a plain row with no box */
+.plan{padding-top:88px;padding-bottom:0}.plan .in{background:none;border:0;padding:0}.plan ul{grid-template-columns:repeat(4,1fr);max-width:none;gap:32px 40px;font-size:17px}.plan li b{font-size:20px}.change{padding-top:96px}
+@media(max-width:820px){.plan{padding-top:64px}.plan ul{grid-template-columns:minmax(0,1fr)}.change{padding-top:64px}}

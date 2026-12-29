@@ -1,6 +1,12 @@
 /* The headline, the bar's edge and the three steps. Nothing here is needed to read the page or join. */
 (() => {
-  const bar = document.querySelector('.bar');
+  // The bar's join button steps aside while a bigger one is on screen
+  const bar = document.querySelector('.bar'), seen = new Set();
+  const big = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    bar.classList.toggle('quiet', seen.size > 0);
+  }, { rootMargin: '-68px 0px 0px' });
+  document.querySelectorAll('.btn').forEach(b => big.observe(b));
   const edge = () => bar.classList.toggle('on', scrollY > 8);
   edge();
   addEventListener('scroll', edge, { passive: true });
