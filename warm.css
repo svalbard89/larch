@@ -104,3 +104,4 @@ body{font-variant-numeric:tabular-nums}
 /* arrows between the steps, in place of the dividing lines */
 .change li{border-left:0}.change li+li:after{display:block;right:auto;left:-14px;top:10px;bottom:auto;width:30px;height:20px;margin:0;background:var(--pine)}
 @media(max-width:820px){.change li{border-top:0}.change li+li:after{left:8px;top:-10px;width:20px;height:20px;margin:0;rotate:90deg}}
+.maker figcaption{transform:rotate(-10deg)}.maker svg{stroke-width:3.4}
