@@ -1,12 +1,6 @@
-/* The headline, the bar's join button and the three steps. Nothing here is needed to read the page or join. */
+/* The headline, the bar's edge and the three steps. Nothing here is needed to read the page or join. */
 (() => {
-  // The bar's join button steps aside while a bigger one is on screen
-  const bar = document.querySelector('.bar'), seen = new Set();
-  const big = new IntersectionObserver(es => {
-    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
-    bar.classList.toggle('quiet', seen.size > 0);
-  }, { rootMargin: '-68px 0px 0px' });
-  document.querySelectorAll('.btn').forEach(b => big.observe(b));
+  const bar = document.querySelector('.bar');
   const edge = () => bar.classList.toggle('on', scrollY > 8);
   edge();
   addEventListener('scroll', edge, { passive: true });
@@ -15,7 +9,7 @@
   const hero = document.querySelector('.hero');
 
   // Headline: each word sits behind a mask, and words on the same line rise together
-  const h1 = hero.querySelector('h1'), words = h1.textContent.split(' ');
+  const h1 = hero.querySelector('h1'), words = h1.innerHTML.trim().split(' ');
   h1.setAttribute('aria-label', h1.textContent);
   h1.innerHTML = words.map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
   let line = -1, top;

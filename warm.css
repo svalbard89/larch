@@ -1,6 +1,7 @@
 /* Stone and moss version (James's palette, 28 Dec 2026). Loaded after style.css and only changes how things look. */
+@font-face{font-family:NewsYou;src:url(fonts/newsreader-italic-you.woff2) format('woff2');font-style:italic;font-weight:500;font-display:swap}/* only the letters y, o, u */
 @font-face{font-family:News;src:url(fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
-:root{--night:#1c2820;--pine:#263829;--fern:#263829;--forest:#263829;--mist1:#F9F7F2;--mist2:#EAE4D7;--mist3:#D8D0C0;--cream:#F4EFE6;--ink:#1F221E;--soft:#575448;--gold1:#D9A438;--gold2:#D9A438;--gold3:#D9A438;
+:root{--night:#1c2820;--pine:#233325;--fern:#263829;--forest:#263829;--mist1:#F9F7F2;--mist2:#EAE4D7;--mist3:#D8D0C0;--cream:#F4EFE6;--ink:#1F221E;--soft:#575448;--gold1:#D9A438;--gold2:#D9A438;--gold3:#D9A438;
 --page:#F5F2EB;--line:#D8D0C0;--card:#F9F7F2;--app:#EFECE4;--bark:#8C7A65;--clay:#B86B4B;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .13 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E")}
 #top,.doc{background:var(--page) var(--grain)}
@@ -67,7 +68,7 @@ body{font-variant-numeric:tabular-nums}
 .peb{position:relative;display:grid;place-items:center;width:calc(312*var(--u));height:calc(288*var(--u));margin:calc(78*var(--u)) auto 0}
 .peb i{position:absolute;inset:0;background:var(--cream);border-radius:58% 42% 45% 55%/52% 48% 52% 48%;opacity:.1}.peb i:nth-child(2){inset:8%;opacity:.18}.peb i:nth-child(3){inset:16%;opacity:1}
 .peb b{position:relative;font:600 calc(68*var(--u))/1 News,Georgia,serif;letter-spacing:-.02em;color:var(--pine);padding-bottom:calc(6*var(--u))}
-.sheet{position:absolute;inset:auto 0 0;padding:calc(34*var(--u)) calc(32*var(--u)) calc(44*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;background:var(--card);color:var(--soft);font-size:calc(22*var(--u));line-height:1.55}.sheet b{color:var(--ink);font-size:calc(29*var(--u))}
+.sheet{position:absolute;inset:auto 0 0;padding:calc(34*var(--u)) calc(32*var(--u)) calc(44*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;background:var(--card);color:#3B392F;font-size:calc(22*var(--u));line-height:1.55}.sheet b{color:var(--ink);font-size:calc(29*var(--u))}
 /* Headline: room for the tails of g, p and y */
 .hero h1{line-height:1.08;margin-bottom:26px}
 @media(max-width:520px){.sheet{padding:calc(32*var(--u)) calc(28*var(--u)) calc(42*var(--u));font-size:calc(25*var(--u));line-height:1.5}.sheet b{font-size:calc(32*var(--u))}.peb{margin-top:calc(64*var(--u))}}
@@ -75,3 +76,6 @@ body{font-variant-numeric:tabular-nums}
 /* the two phones at the top: the plan, and a long run in the key-run gold */
 .lng .td{background:var(--gold1)}.lng .wm,.lng .wm b{color:var(--ink)}.lng .peb i{opacity:.2}.lng .peb i:nth-child(2){opacity:.38}.lng .peb i:nth-child(3){opacity:1}.lng .peb b{font-size:calc(43*var(--u))}
 .q.str:before{background:var(--bark)}.q.rest:before{border-radius:50%;width:calc(8*var(--u));height:calc(8*var(--u));margin:0 calc(2*var(--u))}
+/* top: "you" in italic, and a small outlined join button that is always in the bar */
+.hero h1 em{font-family:NewsYou,News,Georgia,serif;font-style:italic}.move .hero h1 .w:has(em){padding:0 .1em .2em .2em;margin:0 -.1em -.2em -.2em}
+.join{background:none;box-shadow:inset 0 0 0 1.5px var(--pine);color:var(--pine);border-radius:99px;padding:9px 16px;font-size:15px}
