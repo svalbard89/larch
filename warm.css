@@ -154,3 +154,14 @@ body{font-variant-numeric:tabular-nums}
 .bar:not(.on){background:none}
 .bar:not(.on) .wm,.bar:not(.on) .wm b{color:var(--cream)}
 @media(max-width:820px){.hero{--shade:linear-gradient(rgb(16 26 18/.8),rgb(16 26 18/.62) 55%,rgb(16 26 18/.4));background-image:var(--shade),url(shots/ferns-tall.webp);padding-bottom:40px}.hero .in{padding-top:28px}.show{padding-bottom:24px}}
+
+/* the page ends on one full-width green band, like Duna: the last ask, then the small print */
+.faq{padding-bottom:104px}
+.trail{background:var(--sage);padding:0}
+.trail .view{background:none;border-radius:0}
+.trail .view .say{padding:72px 0 64px}
+.end{background:var(--sage);color:var(--cream);padding:0 0 48px}
+.end .in{border-top:0;padding-top:0}
+.end .fine{border-top:1px solid rgb(244 239 230/.28);padding-top:32px;color:#E6E1D5}
+.end .fine .wm,.end .fine .wm b,.end .fine a{color:var(--cream)}
+@media(max-width:820px){.faq{padding-bottom:72px}.trail .view .say{padding:48px 0 40px}}
