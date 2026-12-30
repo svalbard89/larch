@@ -3,7 +3,7 @@
 .btn,.join{border-radius:99px}.btn{padding:17px 32px}
 .btn,.hero .btn,.view .btn,.join,.bar:not(.on) .join{background:var(--moss);color:var(--on)}
 .bar:not(.on) .wm,.bar:not(.on) .wm b{color:var(--moss)}
-.btn:focus-visible,.join:focus-visible{outline:3px solid var(--gold1);outline-offset:3px}
+.btn:focus-visible,.join:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
 /* top: easy run, green and gold */
 .hero{background:none;overflow-x:clip;overflow-y:visible;color:var(--moss)}.hero h1,.hero h1 *{color:var(--moss)}
 .plan{position:relative}.hero .lead,.hero .under{color:#454d42}
@@ -82,3 +82,10 @@ radial-gradient(70% 34% at 18% 62%,rgb(76 122 64/.32),rgb(76 122 64/.19) 38%,rgb
 .change .go:before,.change .go>*{transition:opacity .4s .1s,transform .5s .1s cubic-bezier(.22,1,.36,1)}
 /* story card: one plain, pale green (James, 30 Dec) */
 .maker .in{background:#e7eedb;border-color:rgb(76 122 64/.16)}
+/* steps: the whole card waits, so no empty boxes */
+.change li{transition:opacity .4s}.change li.wait{opacity:0}
+/* top bar: Log in beside the sign-up link */
+.links{display:flex;align-items:center;gap:26px}.join.log,.bar:not(.on) .join.log{text-decoration:none;font-weight:500}.join.log:hover{text-decoration:underline}
+@media(max-width:480px){.links{gap:16px}.links .join.txt{font-size:14.5px}.bar .wm{gap:7px}.bar .mk{width:34px}.bar .wm .lt{height:18px}}
+@media(max-width:350px){.links{gap:10px}.links .join.txt{font-size:13px;padding:9px 0}.bar .wm{gap:5px}.bar .mk{width:30px}.bar .wm .lt{height:16px}
+.doc .wm{gap:6px}.doc .mk{width:32px}.doc .wm .lt{height:17px}.doc nav a{padding:10px 11px;font-size:15px}}
