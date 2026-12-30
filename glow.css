@@ -169,3 +169,8 @@ radial-gradient(84% 38% at 100% 59%,rgb(118 158 96/.32),rgb(118 158 96/.19) 40%,
 .fine a{display:inline;margin:0;position:relative}.fine a:after{content:"";position:absolute;inset:-13px -10px}
 /* line under the main button: one step smaller (James, 30 Dec) */
 .hero .under{font-size:13px;margin-top:12px}
+/* "serious face" breaks out of the photo and the card, like a sticker: a pale edge keeps it readable on both (James, 30 Dec) */
+.maker svg{overflow:visible;stroke:#8f5a0a;stroke-width:3}.maker .halo{stroke:#fffaf0;stroke-width:8}
+.maker figcaption{color:#8f5a0a;text-shadow:none;-webkit-text-stroke:6px #fffaf0;paint-order:stroke fill;stroke-linejoin:round;font-size:27px;line-height:.98;left:-62px;top:35%;transform:rotate(-10deg);text-align:center}
+@media(max-width:820px){.maker figcaption{font-size:22px;left:-40px}}
+@media(max-width:520px){.maker figcaption{font-size:17px;left:-31px;top:35%;-webkit-text-stroke-width:5px}.maker svg{stroke-width:2.4}.maker .halo{stroke-width:6.5}}
