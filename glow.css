@@ -6,7 +6,6 @@
 .btn:focus-visible,.join:focus-visible{outline:3px solid var(--gold1);outline-offset:3px}
 /* top: easy run, green and gold */
 .hero{background:none;overflow-x:clip;overflow-y:visible;color:var(--moss)}.hero h1,.hero h1 *{color:var(--moss)}
-.show:before{content:"";position:absolute;inset:-36% -47% -43% -34%;background:url(shapes/easy.svg) center/100% 100% no-repeat}
 .plan{position:relative}.hero .lead,.hero .under{color:#454d42}
 .show{min-height:0;aspect-ratio:1/1.06;padding:0}
 .ph{border-radius:calc(43*100cqw/390)}.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(43*100cqw/390)}
@@ -17,7 +16,7 @@
 .change{background:var(--coast);overflow:hidden;margin-top:104px;padding:96px 0 104px}
 #top .change h2{color:var(--teal)}
 .change ol{position:relative;gap:20px;margin-top:190px}
-.change ol:before{content:"";position:absolute;left:-50vw;right:-50vw;top:-165px;height:380px;background:url(shapes/waves.svg) center top/auto 100% repeat-x;-webkit-mask:linear-gradient(#000 38%,transparent 92%);mask:linear-gradient(#000 38%,transparent 92%)}
+.change ol:before{content:"";position:absolute;left:-50vw;right:-50vw;top:-165px;height:380px;-webkit-mask:linear-gradient(#000 38%,transparent 92%);mask:linear-gradient(#000 38%,transparent 92%)}
 .change li,.change li:first-child{padding:26px 26px 30px;border:1px solid rgb(255 255 255/.75);border-radius:var(--r);background:rgb(251 252 249/.74);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
 .change li:before{border-radius:50%;background:var(--teal);color:var(--on)}
 .change li+li:after{display:none}
@@ -38,5 +37,48 @@
 .maker{padding-top:72px}
 .trail .view .say{padding:72px 0 250px}
 }
-@media(max-width:520px){.show:before{inset:-28% -43% -35% -41%}.end:before{background-image:linear-gradient(rgba(243,232,234,0) 225px,rgba(243,232,234,.9) 275px),url(shapes/long-tall.svg)}}
+@media(max-width:520px){.end:before{background-image:linear-gradient(rgba(243,232,234,0) 225px,rgba(243,232,234,.9) 275px),url(shapes/long-tall.svg)}}
 .join{white-space:nowrap}@media(max-width:350px){.join{padding:9px 12px;font-size:14px}}
+
+/* wave logo */
+.wm{display:inline-flex;align-items:center;gap:9px}.bar .mk,.doc .mk,.wm .mk{width:46px;height:auto}.wm .lt{width:auto;height:21px;flex:none;translate:0 -1px}
+.fine .wm .mk{width:40px}.fine .wm .lt{height:18px}
+@media(max-width:350px){.bar .wm{gap:6px}.bar .mk{width:36px}.bar .wm .lt{height:17px}}
+/* the plan bends: tempo run, rising steps in terracotta and amber */
+.change{background:#f9eddd}#top .change h2,.change h3,.change li p b{color:#3a2418}.change li p{color:#5e4636}.change li:before{background:#3a2418}
+.change ol{margin-top:210px}.change ol:before{left:calc(50% - 50vw);right:auto;width:100vw;top:-190px;height:460px;background:url(shapes/tempo-wide.svg) center/100% 100% no-repeat;-webkit-mask:linear-gradient(#000 55%,transparent 96%);mask:linear-gradient(#000 55%,transparent 96%)}
+.change li,.change li:first-child{background:rgb(255 252 246/.8)}
+/* story card: soft green from the easy run, the same greens as the trees in the photo */
+.maker .in{background:linear-gradient(120deg,#d3e2b8,#e6edcf 55%,#f6e9bd);border-color:rgb(76 122 64/.22)}#top .maker h2,.maker p{color:var(--moss)}
+@media(max-width:820px){.change ol{margin-top:150px}.change ol:before{top:-135px;height:480px;background-image:url(shapes/tempo-tall.svg)}}
+/* James's brief, 30 Dec: oat #F4F1EA and pine #142419 only, for page and words */
+:root{--page:#F4F1EA;--moss:#142419;--pine:#142419;--ink:#142419;--teal:#142419;--plum:#142419}
+#top .change h2,.change h3,.change li p b{color:var(--moss)}.change li:before{background:var(--moss)}.change li p{color:#3f4a40}.view .or,.end .fine,.end .fine p,.end .fine .wm,.end .fine a{color:#3f4a40}
+.bar.on{background:rgb(244 241 234/.8)}
+/* wide, soft wash behind the phones, off the right edge */
+.hero:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:26%;right:0;top:-68px;bottom:-190px;background:
+radial-gradient(46% 40% at 62% 30%,rgb(240 199 101/.50),rgb(240 199 101/.30) 38%,rgb(240 199 101/.09) 70%,transparent),
+radial-gradient(52% 44% at 100% 52%,rgb(143 171 85/.52),rgb(143 171 85/.32) 38%,rgb(143 171 85/.09) 70%,transparent),
+radial-gradient(48% 38% at 48% 60%,rgb(76 122 64/.34),rgb(76 122 64/.20) 38%,rgb(76 122 64/.06) 70%,transparent)}
+.hero{position:relative;isolation:isolate}
+/* quiet link in the top bar, so the main button leads */
+.join.txt,.bar:not(.on) .join.txt{background:none;box-shadow:none;color:var(--moss);padding:9px 0;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;border-radius:4px}
+.join.txt:hover{text-decoration-thickness:2.5px}
+.bar .mk,.doc .mk,.wm .mk{width:40px}.bar .wm{gap:10px}
+@media(max-width:820px){.hero:before{left:0;top:30%;bottom:-120px;background:
+radial-gradient(70% 32% at 62% 34%,rgb(240 199 101/.50),rgb(240 199 101/.30) 38%,rgb(240 199 101/.09) 70%,transparent),
+radial-gradient(72% 40% at 100% 58%,rgb(143 171 85/.52),rgb(143 171 85/.32) 38%,rgb(143 171 85/.09) 70%,transparent),
+radial-gradient(70% 34% at 18% 62%,rgb(76 122 64/.32),rgb(76 122 64/.19) 38%,rgb(76 122 64/.06) 70%,transparent)}}
+/* no-motion fix: headline was cream when a phone or laptop asks for less motion */
+#top .hero h1,#top .hero h1 *{color:var(--moss)}
+/* design review, 30 Dec: one heading size, phone headings all on the left, less empty space above the steps */
+#top .plan h2,#top .change h2,#top .maker h2,#top .faq h2,#top .trail h2{font-size:clamp(34px,3.7vw,52px)}
+@media(min-width:821px){#top .maker h2{font-size:clamp(34px,3.1vw,44px)}.change ol{margin-top:140px}.change ol:before{top:-150px;height:430px}}
+@media(max-width:820px){.faq h2{text-align:left}.change ol{margin-top:96px}.change ol:before{top:-92px}}
+/* smaller round icons; centred on laptops like the heading, left on phones like the heading */
+#top .plan li .tile{width:44px;height:44px;border-radius:50%;margin-bottom:16px}
+@media(min-width:821px){.plan li{text-align:center;text-wrap:balance;padding-top:26px}#top .plan li .tile{margin-left:auto;margin-right:auto}}
+/* steps: quicker */
+.change .go:before,.change .go>*{transition:opacity .4s .1s,transform .5s .1s cubic-bezier(.22,1,.36,1)}
+/* story card: one plain, pale green (James, 30 Dec) */
+.maker .in{background:#e7eedb;border-color:rgb(76 122 64/.16)}
