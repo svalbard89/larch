@@ -89,3 +89,51 @@ radial-gradient(70% 34% at 18% 62%,rgb(76 122 64/.32),rgb(76 122 64/.19) 38%,rgb
 @media(max-width:480px){.links{gap:16px}.links .join.txt{font-size:14.5px}.bar .wm{gap:7px}.bar .mk{width:34px}.bar .wm .lt{height:18px}}
 @media(max-width:350px){.links{gap:10px}.links .join.txt{font-size:13px;padding:9px 0}.bar .wm{gap:5px}.bar .mk{width:30px}.bar .wm .lt{height:16px}
 .doc .wm{gap:6px}.doc .mk{width:32px}.doc .wm .lt{height:17px}.doc nav a{padding:10px 11px;font-size:15px}}
+/* softer (James, 30 Dec: "too contrasty and hard"). The main button is the one dark thing on each screen. */
+:root{--soft2:#465047;--hair:rgb(20 36 25/.10);--lift:0 1px 2px rgb(60 50 30/.03),0 14px 34px -14px rgb(60 50 30/.13)}
+.bar.on{border-color:var(--hair)}
+.btn{box-shadow:0 12px 26px -12px rgb(20 36 25/.42)}
+/* top bar: thin outline around the sign-up link */
+.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){text-decoration:none;font-weight:500;padding:9px 17px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(20 36 25/.26);background:rgb(255 255 255/.28)}
+.join.txt:not(.log):hover{box-shadow:inset 0 0 0 1px rgb(20 36 25/.55)}
+/* phones: pale edge and a soft shadow, not a black frame */
+.ph{border-radius:calc(43*100cqw/390)}
+.ph:after{box-shadow:0 0 0 5px #fdfbf6,0 0 0 6px rgb(20 36 25/.10),0 34px 60px -18px rgb(62 58 32/.34),0 10px 22px -8px rgb(62 58 32/.14)}
+/* cards: hairline edge, soft shadow */
+.plan li{border-color:var(--hair);background:rgb(253 252 248/.86);box-shadow:var(--lift);color:var(--soft2)}.plan li b{font-weight:600}
+/* the plan bends: the colour drifts in and out of the page, no band and no hard shapes */
+.change{position:relative;isolation:isolate;background:none;overflow:visible;margin-top:0;padding:150px 0 130px}
+.change:before{content:"";position:absolute;z-index:-1;inset:-40px 0 -60px;pointer-events:none;background:
+radial-gradient(42% 34% at 80% 50%,rgb(238 164 112/.52),rgb(238 164 112/.30) 40%,rgb(238 164 112/.09) 72%,transparent),
+radial-gradient(46% 36% at 18% 66%,rgb(241 186 140/.48),rgb(241 186 140/.28) 40%,rgb(241 186 140/.08) 72%,transparent),
+radial-gradient(48% 36% at 54% 76%,rgb(243 205 122/.46),rgb(243 205 122/.27) 40%,rgb(243 205 122/.08) 72%,transparent),
+radial-gradient(60% 40% at 40% 36%,rgb(249 226 200/.55),rgb(249 226 200/.30) 45%,rgb(249 226 200/.08) 75%,transparent)}
+.change ol:before{content:none}.change ol{margin-top:52px}
+.change li,.change li:first-child{background:rgb(255 253 249/.80);border-color:rgb(255 255 255/.55);box-shadow:var(--lift)}
+.change li:before{background:#f8e3cd;color:#7a4320;font-weight:600}
+.change li p{color:var(--soft2)}
+.chip{display:inline-block;padding:7px 14px;border-radius:99px;background:rgb(247 226 201/.62);color:var(--moss);line-height:1.3}b.chip{padding:5px 13px;font-weight:600}
+/* story */
+.maker .in{background:#ebf0e1;border-color:transparent;box-shadow:var(--lift)}.maker img{border-radius:18px;filter:contrast(.93) saturate(.9) brightness(1.03)}.maker p{color:#26352b}
+/* questions */
+.faq details,.faq h2+details{border-color:var(--hair)}.faq summary{font-weight:500;padding:24px 0}.faq summary:after{color:#8d8672;font-weight:300}
+@media(max-width:820px){
+.change{padding:104px 0 84px}.change ol{margin-top:30px}
+.change:before{background:
+radial-gradient(90% 26% at 92% 40%,rgb(238 164 112/.50),rgb(238 164 112/.29) 40%,rgb(238 164 112/.09) 72%,transparent),
+radial-gradient(86% 26% at 4% 62%,rgb(241 186 140/.48),rgb(241 186 140/.28) 40%,rgb(241 186 140/.08) 72%,transparent),
+radial-gradient(90% 24% at 66% 80%,rgb(243 205 122/.44),rgb(243 205 122/.26) 40%,rgb(243 205 122/.08) 72%,transparent),
+radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45%,rgb(249 226 200/.08) 75%,transparent)}
+.faq summary{padding:22px 0}}
+@media(max-width:480px){.links{gap:14px}.bar .links .join.txt:not(.log){font-size:14px;padding:8px 13px}}
+@media(max-width:374px){.links{gap:10px}.bar .links .join.txt{font-size:13px}.bar .links .join.txt:not(.log){font-size:13px;padding:7px 10px}}
+@media(max-width:350px){.links{gap:8px}.bar .links .join.txt,.bar .links .join.txt:not(.log){font-size:12px}.bar .wm .lt{height:15px}}
+.change li p{line-height:1.6}.chip{white-space:nowrap}
+@media(max-width:820px){.change li p{font-size:17px}.chip{padding:6px 12px;font-size:16px}b.chip{padding:3px 11px;font-size:17px}.change{padding-bottom:64px}}
+@media(max-width:374px){.change li,.change li:first-child{padding-left:56px;padding-right:10px}.change li:before,.change li:first-child:before{left:11px}.chip{font-size:14px;padding:6px 9px;letter-spacing:-.01em}.change li p{font-size:16px}}
+@media(min-width:821px){.change:before{bottom:-150px}}
+/* ending: the pink fades in from the page, and the hills are out of focus */
+.trail{background:linear-gradient(rgb(243 232 234/0),var(--heath) 300px)}
+.end:before{filter:blur(9px);opacity:.72;left:-30px;right:-30px}
+/* phones overlap: the plan in front, so no tick or distance is hidden (James, 30 Dec) */
+#top .ph.plan2{left:auto;right:1%;top:0;width:53.5%;z-index:2}#top .ph.green{left:1%;right:auto;bottom:0;width:50%}
