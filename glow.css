@@ -106,7 +106,7 @@ radial-gradient(70% 34% at 18% 62%,rgb(76 122 64/.32),rgb(76 122 64/.19) 38%,rgb
 .change:before{content:"";position:absolute;z-index:-1;inset:-40px 0 -60px;pointer-events:none;background:
 radial-gradient(42% 34% at 80% 50%,rgb(238 164 112/.52),rgb(238 164 112/.30) 40%,rgb(238 164 112/.09) 72%,transparent),
 radial-gradient(46% 36% at 18% 66%,rgb(241 186 140/.48),rgb(241 186 140/.28) 40%,rgb(241 186 140/.08) 72%,transparent),
-radial-gradient(48% 36% at 54% 76%,rgb(243 205 122/.46),rgb(243 205 122/.27) 40%,rgb(243 205 122/.08) 72%,transparent),
+radial-gradient(48% 34% at 54% 66%,rgb(243 205 122/.46),rgb(243 205 122/.27) 40%,rgb(243 205 122/.08) 72%,transparent),
 radial-gradient(60% 40% at 40% 36%,rgb(249 226 200/.55),rgb(249 226 200/.30) 45%,rgb(249 226 200/.08) 75%,transparent)}
 .change ol:before{content:none}.change ol{margin-top:52px}
 .change li,.change li:first-child{background:rgb(255 253 249/.80);border-color:rgb(255 255 255/.55);box-shadow:var(--lift)}
@@ -122,7 +122,7 @@ radial-gradient(60% 40% at 40% 36%,rgb(249 226 200/.55),rgb(249 226 200/.30) 45%
 .change:before{background:
 radial-gradient(90% 26% at 92% 40%,rgb(238 164 112/.50),rgb(238 164 112/.29) 40%,rgb(238 164 112/.09) 72%,transparent),
 radial-gradient(86% 26% at 4% 62%,rgb(241 186 140/.48),rgb(241 186 140/.28) 40%,rgb(241 186 140/.08) 72%,transparent),
-radial-gradient(90% 24% at 66% 80%,rgb(243 205 122/.44),rgb(243 205 122/.26) 40%,rgb(243 205 122/.08) 72%,transparent),
+radial-gradient(90% 24% at 66% 75%,rgb(243 205 122/.44),rgb(243 205 122/.26) 40%,rgb(243 205 122/.08) 72%,transparent),
 radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45%,rgb(249 226 200/.08) 75%,transparent)}
 .faq summary{padding:22px 0}}
 @media(max-width:480px){.links{gap:14px}.bar .links .join.txt:not(.log){font-size:14px;padding:8px 13px}}
@@ -147,3 +147,7 @@ radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45
 .btn:active,.hero .btn:active,.view .btn:active{background:color-mix(in srgb,var(--cta),#6f8a55 28%);box-shadow:0 0 0 6px rgb(240 199 101/.34),0 6px 14px -8px rgb(36 56 43/.42);transform:scale(.98)}
 .bar .links .join.txt:not(.log):active{background:rgb(36 56 43/.09)}
 @media(prefers-reduced-motion:reduce){.btn:active,.hero .btn:active,.view .btn:active{transform:none}}
+/* room for the button's shadow and press ring; story card sits above the peach wash; bigger tap areas in the top bar */
+.trail .view{overflow:visible}.maker{position:relative;z-index:1}
+.bar .join{position:relative}.bar .join:after{content:"";position:absolute;inset:-7px -5px}
+@media(max-width:374px){.bar .join:after{inset:-9px -4px}}
