@@ -167,3 +167,5 @@ radial-gradient(80% 38% at 0% 42%,rgb(143 171 85/.36),rgb(143 171 85/.21) 40%,rg
 radial-gradient(84% 38% at 100% 59%,rgb(118 158 96/.32),rgb(118 158 96/.19) 40%,rgb(118 158 96/.06) 72%,transparent)}}
 /* small print: the privacy link runs on in the sentence, with a tap area bigger than the word */
 .fine a{display:inline;margin:0;position:relative}.fine a:after{content:"";position:absolute;inset:-13px -10px}
+/* line under the main button: one step smaller (James, 30 Dec) */
+.hero .under{font-size:13px;margin-top:12px}
