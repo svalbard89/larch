@@ -137,3 +137,13 @@ radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45
 .end:before{filter:blur(9px);opacity:.72;left:-30px;right:-30px}
 /* phones overlap: the plan in front, so no tick or distance is hidden (James, 30 Dec) */
 #top .ph.plan2{left:auto;right:1%;top:0;width:53.5%;z-index:2}#top .ph.green{left:1%;right:auto;bottom:0;width:50%}
+/* buttons: --cta is the dark green of the main button; a press answers with a lighter green and a faint gold ring */
+:root{--cta:#142419;--cta-on:#F4F1EA}
+.btn,.hero .btn,.view .btn{background:var(--cta);color:var(--cta-on);transition:background-color .18s,box-shadow .18s,transform .18s}
+.btn,.join{-webkit-tap-highlight-color:transparent}
+.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){background:none;box-shadow:inset 0 0 0 1px rgb(20 36 25/.30);transition:background-color .18s}
+@media(hover:hover){.btn:hover,.hero .btn:hover,.view .btn:hover{background:color-mix(in srgb,var(--cta),#6f8a55 20%);box-shadow:0 0 0 5px rgb(240 199 101/.26),0 14px 28px -12px rgb(20 36 25/.42)}
+.bar .join.txt:not(.log):hover{background:rgb(20 36 25/.05);box-shadow:inset 0 0 0 1px rgb(20 36 25/.35)}}
+.btn:active,.hero .btn:active,.view .btn:active{background:color-mix(in srgb,var(--cta),#6f8a55 28%);box-shadow:0 0 0 6px rgb(240 199 101/.34),0 6px 14px -8px rgb(20 36 25/.42);transform:scale(.98)}
+.bar .links .join.txt:not(.log):active{background:rgb(20 36 25/.09)}
+@media(prefers-reduced-motion:reduce){.btn:active,.hero .btn:active,.view .btn:active{transform:none}}
