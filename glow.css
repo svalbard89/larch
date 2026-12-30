@@ -51,8 +51,8 @@
 /* story card: soft green from the easy run, the same greens as the trees in the photo */
 .maker .in{background:linear-gradient(120deg,#d3e2b8,#e6edcf 55%,#f6e9bd);border-color:rgb(76 122 64/.22)}#top .maker h2,.maker p{color:var(--moss)}
 @media(max-width:820px){.change ol{margin-top:150px}.change ol:before{top:-135px;height:480px;background-image:url(shapes/tempo-tall.svg)}}
-/* James's brief, 30 Dec: oat #F4F1EA and pine #142419 only, for page and words */
-:root{--page:#F4F1EA;--moss:#142419;--pine:#142419;--ink:#142419;--teal:#142419;--plum:#142419}
+/* James's brief, 30 Dec: oat #F4F1EA and one dark green, #24382B (his warmer pick, 30 Dec),, for page and words */
+:root{--page:#F4F1EA;--moss:#24382B;--pine:#24382B;--ink:#24382B;--teal:#24382B;--plum:#24382B}
 #top .change h2,.change h3,.change li p b{color:var(--moss)}.change li:before{background:var(--moss)}.change li p{color:#3f4a40}.view .or,.end .fine,.end .fine p,.end .fine .wm,.end .fine a{color:#3f4a40}
 .bar.on{background:rgb(244 241 234/.8)}
 /* wide, soft wash behind the phones, off the right edge */
@@ -90,15 +90,15 @@ radial-gradient(70% 34% at 18% 62%,rgb(76 122 64/.32),rgb(76 122 64/.19) 38%,rgb
 @media(max-width:350px){.links{gap:10px}.links .join.txt{font-size:13px;padding:9px 0}.bar .wm{gap:5px}.bar .mk{width:30px}.bar .wm .lt{height:16px}
 .doc .wm{gap:6px}.doc .mk{width:32px}.doc .wm .lt{height:17px}.doc nav a{padding:10px 11px;font-size:15px}}
 /* softer (James, 30 Dec: "too contrasty and hard"). The main button is the one dark thing on each screen. */
-:root{--soft2:#465047;--hair:rgb(20 36 25/.10);--lift:0 1px 2px rgb(60 50 30/.03),0 14px 34px -14px rgb(60 50 30/.13)}
+:root{--soft2:#465047;--hair:rgb(36 56 43/.10);--lift:0 1px 2px rgb(60 50 30/.03),0 14px 34px -14px rgb(60 50 30/.13)}
 .bar.on{border-color:var(--hair)}
-.btn{box-shadow:0 12px 26px -12px rgb(20 36 25/.42)}
+.btn{box-shadow:0 12px 26px -12px rgb(36 56 43/.42)}
 /* top bar: thin outline around the sign-up link */
-.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){text-decoration:none;font-weight:500;padding:9px 17px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(20 36 25/.26);background:rgb(255 255 255/.28)}
-.join.txt:not(.log):hover{box-shadow:inset 0 0 0 1px rgb(20 36 25/.55)}
+.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){text-decoration:none;font-weight:500;padding:9px 17px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(36 56 43/.26);background:rgb(255 255 255/.28)}
+.join.txt:not(.log):hover{box-shadow:inset 0 0 0 1px rgb(36 56 43/.55)}
 /* phones: pale edge and a soft shadow, not a black frame */
 .ph{border-radius:calc(43*100cqw/390)}
-.ph:after{box-shadow:0 0 0 5px #fdfbf6,0 0 0 6px rgb(20 36 25/.10),0 34px 60px -18px rgb(62 58 32/.34),0 10px 22px -8px rgb(62 58 32/.14)}
+.ph:after{box-shadow:0 0 0 5px #fdfbf6,0 0 0 6px rgb(36 56 43/.10),0 34px 60px -18px rgb(62 58 32/.34),0 10px 22px -8px rgb(62 58 32/.14)}
 /* cards: hairline edge, soft shadow */
 .plan li{border-color:var(--hair);background:rgb(253 252 248/.86);box-shadow:var(--lift);color:var(--soft2)}.plan li b{font-weight:600}
 /* the plan bends: the colour drifts in and out of the page, no band and no hard shapes */
@@ -114,7 +114,7 @@ radial-gradient(60% 40% at 40% 36%,rgb(249 226 200/.55),rgb(249 226 200/.30) 45%
 .change li p{color:var(--soft2)}
 .chip{display:inline-block;padding:7px 14px;border-radius:99px;background:rgb(247 226 201/.62);color:var(--moss);line-height:1.3}b.chip{padding:5px 13px;font-weight:600}
 /* story */
-.maker .in{background:#ebf0e1;border-color:transparent;box-shadow:var(--lift)}.maker img{border-radius:18px;filter:contrast(.93) saturate(.9) brightness(1.03)}.maker p{color:#26352b}
+.maker .in{background:#ebf0e1;border-color:transparent;box-shadow:var(--lift)}.maker img{border-radius:18px;filter:contrast(.93) saturate(.9) brightness(1.03)}.maker p{color:var(--moss)}
 /* questions */
 .faq details,.faq h2+details{border-color:var(--hair)}.faq summary{font-weight:500;padding:24px 0}.faq summary:after{color:#8d8672;font-weight:300}
 @media(max-width:820px){
@@ -138,12 +138,12 @@ radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45
 /* phones overlap: the plan in front, so no tick or distance is hidden (James, 30 Dec) */
 #top .ph.plan2{left:auto;right:1%;top:0;width:53.5%;z-index:2}#top .ph.green{left:1%;right:auto;bottom:0;width:50%}
 /* buttons: --cta is the dark green of the main button; a press answers with a lighter green and a faint gold ring */
-:root{--cta:#142419;--cta-on:#F4F1EA}
+:root{--cta:#24382B;--cta-on:#F4F1EA}
 .btn,.hero .btn,.view .btn{background:var(--cta);color:var(--cta-on);transition:background-color .18s,box-shadow .18s,transform .18s}
 .btn,.join{-webkit-tap-highlight-color:transparent}
-.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){background:none;box-shadow:inset 0 0 0 1px rgb(20 36 25/.30);transition:background-color .18s}
-@media(hover:hover){.btn:hover,.hero .btn:hover,.view .btn:hover{background:color-mix(in srgb,var(--cta),#6f8a55 20%);box-shadow:0 0 0 5px rgb(240 199 101/.26),0 14px 28px -12px rgb(20 36 25/.42)}
-.bar .join.txt:not(.log):hover{background:rgb(20 36 25/.05);box-shadow:inset 0 0 0 1px rgb(20 36 25/.35)}}
-.btn:active,.hero .btn:active,.view .btn:active{background:color-mix(in srgb,var(--cta),#6f8a55 28%);box-shadow:0 0 0 6px rgb(240 199 101/.34),0 6px 14px -8px rgb(20 36 25/.42);transform:scale(.98)}
-.bar .links .join.txt:not(.log):active{background:rgb(20 36 25/.09)}
+.join.txt:not(.log),.bar:not(.on) .join.txt:not(.log){background:none;box-shadow:inset 0 0 0 1px rgb(36 56 43/.30);transition:background-color .18s}
+@media(hover:hover){.btn:hover,.hero .btn:hover,.view .btn:hover{background:color-mix(in srgb,var(--cta),#6f8a55 20%);box-shadow:0 0 0 5px rgb(240 199 101/.26),0 14px 28px -12px rgb(36 56 43/.42)}
+.bar .join.txt:not(.log):hover{background:rgb(36 56 43/.05);box-shadow:inset 0 0 0 1px rgb(36 56 43/.35)}}
+.btn:active,.hero .btn:active,.view .btn:active{background:color-mix(in srgb,var(--cta),#6f8a55 28%);box-shadow:0 0 0 6px rgb(240 199 101/.34),0 6px 14px -8px rgb(36 56 43/.42);transform:scale(.98)}
+.bar .links .join.txt:not(.log):active{background:rgb(36 56 43/.09)}
 @media(prefers-reduced-motion:reduce){.btn:active,.hero .btn:active,.view .btn:active{transform:none}}
