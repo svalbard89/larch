@@ -155,3 +155,4 @@ radial-gradient(110% 34% at 40% 36%,rgb(249 226 200/.50),rgb(249 226 200/.28) 45
 .bar .wm .lt,.doc .wm .lt{height:24px}
 @media(max-width:480px){.bar .wm .lt,.doc .wm .lt{height:22px}}
 @media(max-width:350px){.bar .wm .lt,.doc .wm .lt{height:18px}}
+.fine .wm{align-self:start}
