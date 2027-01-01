@@ -187,3 +187,5 @@ radial-gradient(84% 38% at 100% 59%,rgb(118 158 96/.32),rgb(118 158 96/.19) 40%,
 .hold:after{width:20px;height:22px;margin:-11px -10px;background:#243829;clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,68% 100%,32% 100%,0 100%)}.hold.held:after{clip-path:polygon(14% 0,100% 50%,14% 100%)}
 .hold.held:before,.hold.held:after,.hold:focus-visible:before,.hold:focus-visible:after{opacity:1}@media(hover:hover){.hold:hover:before,.hold:hover:after{opacity:1}}
 @media(prefers-reduced-motion:reduce){.ph .day.up,.ring,.tickday:before{transition:none}.hold{display:none}}
+/* the race photo's credit, which its licence asks for (James's yes, 1 January 2027) */
+@media(min-width:821px){.credit{grid-column:3}}
