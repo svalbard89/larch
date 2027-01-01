@@ -176,6 +176,11 @@ radial-gradient(84% 38% at 100% 59%,rgb(118 158 96/.32),rgb(118 158 96/.19) 40%,
 @media(max-width:820px){.maker figcaption{font-size:22px;left:-40px}}
 @media(max-width:520px){.maker figcaption{font-size:17px;left:-31px;top:35%;-webkit-text-stroke-width:5px}.maker svg{stroke-width:2.4}.maker .halo{stroke-width:6.5}}
 /* the two phones walk through one week together, each day's shape moving (hero.js, shapes/move.js) */
-#top .ph{isolation:isolate}.ph .day{position:absolute;inset:0;overflow:hidden;border-radius:calc(43*100cqw/390);opacity:0;visibility:hidden}.ph .day.on{visibility:visible}.ph .day.in{opacity:1;transition:opacity .9s ease}
+#top .ph{isolation:isolate}.ph .day{position:absolute;inset:0;overflow:hidden;border-radius:calc(43*100cqw/390);opacity:0;visibility:hidden}.ph .day.on{visibility:visible}.ph .day.up{opacity:1;transition:opacity .9s ease}
 .ph .day canvas{position:absolute;left:0;top:0;width:100%;height:107.7%;transform-origin:50% 40%}.ph .day img{position:absolute;inset:0}.ph:after{z-index:3}
-@media(prefers-reduced-motion:reduce){.ph .day{display:none}}
+/* tap the phones to pause. The sign shows while paused, and under a mouse or the keyboard */
+.hold{position:absolute;inset:0;z-index:4;padding:0;border:0;background:none;cursor:pointer;border-radius:28px;-webkit-tap-highlight-color:transparent}.hold:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.hold:before,.hold:after{content:"";position:absolute;left:50%;top:50%;opacity:0;transition:opacity .25s}.hold:before{width:64px;height:64px;margin:-32px;border-radius:50%;background:#fdfbf6;box-shadow:0 8px 24px rgb(62 58 32/.3)}
+.hold:after{width:22px;height:24px;margin:-12px -11px;background:#243829;clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,68% 100%,32% 100%,0 100%)}.hold.held:after{clip-path:polygon(14% 0,100% 50%,14% 100%)}
+.hold.held:before,.hold.held:after,.hold:focus-visible:before,.hold:focus-visible:after{opacity:1}@media(hover:hover){.hold:hover:before,.hold:hover:after{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ph .day,.hold{display:none}}

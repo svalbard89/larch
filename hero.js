@@ -17,7 +17,9 @@
   // It opens on Sunday, like the still pictures. Without move.js, or with less motion, the still pictures stay
   const phone = document.querySelector('.ph.green'), plan = document.querySelector('.ph.plan2'), days = typeof DAYS === 'undefined' ? [] : DAYS;
   if (phone && plan && days.length && typeof larchMove === 'function') {
-    let onScreen = true, now = -1, stop;
+    let onScreen = true, held = false, now = -1, stop;
+    phone.classList.add('ready');   // lets this phone fade too, in step with the plan
+    const button = document.createElement('button');
     new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(phone);
     const layer = (at, ...kids) => { const c = document.createElement('div'); c.className = 'day'; c.append(...kids); at.append(c); return c; };
     const cards = days.map(d => {
@@ -27,17 +29,23 @@
       return { d, cv, ui, wk, both: [c, layer(plan, wk)] };
     });
     const load = k => { if (!k.ui.src) { k.ui.src = `shots/days/${k.d.day}.webp`; k.wk.src = `shots/days/plan-${k.d.day}.webp`; } return Promise.all([k.ui.decode(), k.wk.decode()]); };
+    // A tap or click on the phones stops the week where it is; another carries on
+    const label = () => { button.setAttribute('aria-label', held ? 'Play the moving phones' : 'Pause the moving phones'); button.classList.toggle('held', held); };
+    button.type = 'button'; button.className = 'hold'; label();
+    button.onclick = () => { held = !held; label(); };
     const go = async n => {
       const k = cards[n], after = (n + 1) % cards.length;
       try { await load(k); } catch { return; }
+      while (held) await new Promise(r => setTimeout(r, 100));
+      if (!button.isConnected) phone.parentNode.append(button);
       const old = stop, was = cards[now];
-      stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen });
+      stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen || held });
       cards.forEach(x => x.both.forEach(c => { c.classList.toggle('on', x === k || x === was); c.style.zIndex = x === k ? 2 : 1; }));
-      k.both.forEach(c => { c.classList.remove('in'); c.offsetWidth; c.classList.add('in'); });
+      k.both.forEach(c => { c.classList.remove('up'); c.offsetWidth; c.classList.add('up'); });
       now = n;
-      setTimeout(() => { if (was) was.both.forEach(c => c.classList.remove('on', 'in')); old && old(); load(cards[after]).catch(() => {}); }, 1000);
+      setTimeout(() => { if (was) was.both.forEach(c => c.classList.remove('on', 'up')); old && old(); load(cards[after]).catch(() => {}); }, 1000);
       let left = k.d.kind === 'gym' ? 11000 : 5500;   // long enough for the strength blocks to climb back up
-      const wait = setInterval(() => { if (onScreen && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go(after); } }, 250);
+      const wait = setInterval(() => { if (onScreen && !held && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go(after); } }, 250);
     };
     go(cards.length - 1);
   }
