@@ -17,7 +17,8 @@
   if (phone && plan && days.length && typeof larchMove === 'function') {
     // each day's place on the plan picture, top and bottom in %. Rest days have no circle
     const ROWS = { mon: [11.3, 16, 'Monday', 'rest'], tue: [16.17, 24.65, 'Tuesday', 'easy run, 4 km'], wed: [25.4, 30.4, 'Wednesday', 'rest'], thu: [30.55, 39.02, 'Thursday', 'interval run, 6 km'],
-      fri: [40.05, 48.52, 'Friday', 'strength, 25 min'], sat: [49.55, 58.02, 'Saturday', 'easy run, 4 km'], sun: [59.05, 67.52, 'Sunday', 'long run, 8 km'] };
+      fri: [40.05, 48.52, 'Friday', 'strength, 25 min'], sat: [49.55, 58.02, 'Saturday', 'easy run, 4 km'], sun: [59.05, 67.52, 'Sunday', 'long run, 8 km'],
+      tue6: [77.02, 85.49, 'Tuesday of week 6', 'easy run, 4.5 km'] };   // opens with a tap; the walk stays in week 5
     const less = matchMedia('(prefers-reduced-motion: reduce)'), first = days.findIndex(d => d.day === 'tue');
     let onScreen = true, held = false, chosen = false, now = -1, turn = 0, timer;
     phone.classList.add('ready');   // lets this phone fade
@@ -34,13 +35,13 @@
     const walk = () => {
       clearInterval(timer);
       if (chosen || less.matches) return;
-      const from = cards[now], next = (now + 1) % cards.length;
+      const from = cards[now], next = (now + 1) % 7;
       load(cards[next]).catch(() => {});
-      let left = from.d.kind === 'gym' ? 11000 : 5500;   // long enough for the strength blocks to climb back up
+      let left = 2500;   // James, 1 January 2027: every 2 to 3 seconds
       timer = setInterval(() => {
         if (!onScreen || held || document.hidden || (left -= 250) > 0) return;
         clearInterval(timer);
-        next ? tick(from, true) : cards.forEach(k => tick(k, false));   // a new week starts with nothing ticked
+        next && now < 7 ? tick(from, true) : cards.forEach(k => tick(k, false));   // a new week starts with nothing ticked
         show(next);
       }, 250);
     };
@@ -58,7 +59,7 @@
         cards.forEach(x => { x.box.classList.toggle('on', x === k || x === was); x.box.style.zIndex = x === k ? 2 : 1; });
         k.box.classList.remove('up'); k.box.offsetWidth; k.box.classList.add('up');
         start(k);
-        if (was) setTimeout(() => { if (was !== cards[now]) { was.box.classList.remove('on', 'up'); was.stop(); } }, 1000);
+        if (was) setTimeout(() => { if (was !== cards[now]) { was.box.classList.remove('on', 'up'); was.stop(); } }, 600);
       }
       walk();
     };
@@ -76,7 +77,6 @@
       k.tick.onclick = () => { tick(k, k.tick.getAttribute('aria-pressed') !== 'true'); open(); };
     });
     place(ring, cards[first].at);
-    make('p', 'try', phone.parentNode, 'Tap a session');
     less.addEventListener('change', () => { if (now >= 0) { start(cards[now]); walk(); } });
     if (!less.matches) show(first);
   }
