@@ -12,6 +12,34 @@
   addEventListener('scroll', edge, { passive: true });
 
   if (!document.documentElement.classList.contains('move')) return;
+
+  // The lower phone: five days in turn, each with its shape moving (shapes/move.js). Without it, or with less motion, the still picture stays
+  const phone = document.querySelector('.ph.green'), days = typeof DAYS === 'undefined' ? [] : DAYS;
+  if (phone && days.length && typeof larchMove === 'function') {
+    let onScreen = true, now = -1, stop;
+    new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(phone);
+    const cards = days.map(d => {
+      const c = document.createElement('div'), cv = document.createElement('canvas'), ui = new Image();
+      c.className = 'day'; c.style.background = d.bg; cv.style.transform = d.move; ui.alt = '';
+      c.append(cv, ui); phone.append(c);
+      return { c, cv, ui, d };
+    });
+    const go = async n => {
+      const k = cards[n];
+      if (!k.ui.src) k.ui.src = `shots/days/${k.d.kind}.webp`;
+      try { await k.ui.decode(); } catch { return; }
+      const old = stop, was = cards[now];
+      // strength starts just before its first stone drops, so a whole round fits
+      stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen, from: k.d.kind === 'gym' ? 3 : 0 });
+      cards.forEach(x => x.c.classList.toggle('on', x === k || x === was)); k.c.style.zIndex = 2; if (was) was.c.style.zIndex = 1;
+      k.c.classList.remove('in'); k.c.offsetWidth; k.c.classList.add('in');
+      now = n;
+      setTimeout(() => { if (was) was.c.classList.remove('on', 'in'); old && old(); }, 1000);
+      let left = k.d.kind === 'gym' ? 11000 : 7500;
+      const wait = setInterval(() => { if (onScreen && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go((n + 1) % cards.length); } }, 250);
+    };
+    go(0);
+  }
   const hero = document.querySelector('.hero');
 
   // Headline: each word sits behind a mask, and words on the same line rise together
