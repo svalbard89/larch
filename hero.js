@@ -11,44 +11,71 @@
   edge();
   addEventListener('scroll', edge, { passive: true });
 
-  if (!document.documentElement.classList.contains('move')) return;
-
-  // The two phones walk through one week: the outline and ticks move down the plan, and the other phone shows that day, its shape moving (shapes/move.js).
-  // It opens on Sunday, like the still pictures. Without move.js, or with less motion, the still pictures stay
+  // The two phones are a small demo of one week. Tap a session on the plan and the other phone opens it, its shape moving (shapes/move.js).
+  // Until someone does, they walk through the week by themselves. Without move.js the still pictures stay; with less motion nothing moves until it's tapped
   const phone = document.querySelector('.ph.green'), plan = document.querySelector('.ph.plan2'), days = typeof DAYS === 'undefined' ? [] : DAYS;
   if (phone && plan && days.length && typeof larchMove === 'function') {
-    let onScreen = true, held = false, now = -1, stop;
+    // each session's place on the plan picture, top and bottom in %
+    const ROWS = { mon: [9.5, 15.8, 'Monday: rest'], tue: [16, 24.8, 'Tuesday: easy run, 4 km'], tue2: [25.1, 34.3, 'Tuesday: strength, 25 min'], wed: [34.5, 40, 'Wednesday: rest'],
+      thu: [40.1, 48.8, 'Thursday: interval run, 6 km'], fri: [49.3, 58.2, 'Friday: strength, 25 min'], sat: [58.7, 67.7, 'Saturday: easy run, 4 km'], sun: [68.2, 77.4, 'Sunday: long run, 8 km'] };
+    const less = matchMedia('(prefers-reduced-motion: reduce)');
+    let onScreen = true, held = false, chosen = false, now = -1, turn = 0, timer;
     phone.classList.add('ready');   // lets this phone fade too, in step with the plan
-    const button = document.createElement('button');
     new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(phone);
-    const layer = (at, ...kids) => { const c = document.createElement('div'); c.className = 'day'; c.append(...kids); at.append(c); return c; };
+    const make = (tag, name, at, text) => { const e = document.createElement(tag); e.className = name; if (tag === 'button') { e.type = 'button'; e.setAttribute('aria-label', text); } else if (text) e.textContent = text; at.append(e); return e; };
     const cards = days.map(d => {
-      const cv = document.createElement('canvas'), ui = new Image(), wk = new Image();
-      ui.alt = wk.alt = ''; cv.style.transform = d.move;
-      const c = layer(phone, cv, ui); c.style.background = d.bg;
-      return { d, cv, ui, wk, both: [c, layer(plan, wk)] };
+      const cv = document.createElement('canvas'), ui = new Image(), wk = new Image(), left = make('div', 'day', phone), right = make('div', 'day', plan);
+      ui.alt = wk.alt = ''; cv.style.transform = d.move; left.style.background = d.bg;
+      left.append(cv, ui); right.append(wk);
+      return { d, cv, ui, wk, both: [left, right] };
     });
     const load = k => { if (!k.ui.src) { k.ui.src = `shots/days/${k.d.day}.webp`; k.wk.src = `shots/days/plan-${k.d.day}.webp`; } return Promise.all([k.ui.decode(), k.wk.decode()]); };
-    // A tap or click on the phones stops the week where it is; another carries on
-    const label = () => { button.setAttribute('aria-label', held ? 'Play the moving phones' : 'Pause the moving phones'); button.classList.toggle('held', held); };
-    button.type = 'button'; button.className = 'hold'; label();
-    button.onclick = () => { held = !held; label(); };
-    const go = async n => {
-      const k = cards[n], after = (n + 1) % cards.length;
-      try { await load(k); } catch { return; }
-      while (held) await new Promise(r => setTimeout(r, 100));
-      if (!button.isConnected) phone.parentNode.append(button);
-      const old = stop, was = cards[now];
-      stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen || held });
-      cards.forEach(x => x.both.forEach(c => { c.classList.toggle('on', x === k || x === was); c.style.zIndex = x === k ? 2 : 1; }));
-      k.both.forEach(c => { c.classList.remove('up'); c.offsetWidth; c.classList.add('up'); });
-      now = n;
-      setTimeout(() => { if (was) was.both.forEach(c => c.classList.remove('on', 'up')); old && old(); load(cards[after]).catch(() => {}); }, 1000);
-      let left = k.d.kind === 'gym' ? 11000 : 5500;   // long enough for the strength blocks to climb back up
-      const wait = setInterval(() => { if (onScreen && !held && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go(after); } }, 250);
+    // the next day of the walk. Tuesday's strength is already on Tuesday's screen, so the walk leaves it out
+    const after = n => { do n = (n + 1) % cards.length; while (cards[n].d.day === 'tue2'); return n; };
+    const walk = () => {
+      clearInterval(timer);
+      if (chosen || less.matches) return;
+      const next = after(now);
+      load(cards[next]).catch(() => {});
+      let left = cards[now].d.kind === 'gym' ? 11000 : 5500;   // long enough for the strength blocks to climb back up
+      timer = setInterval(() => { if (onScreen && !held && !document.hidden && (left -= 250) <= 0) { clearInterval(timer); show(next); } }, 250);
     };
-    go(cards.length - 1);
+    const start = k => { k.stop && k.stop(); k.stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen || held }); if (less.matches) k.stop.at(0, 0); };
+    const show = async n => {
+      const mine = ++turn, k = cards[n];
+      clearInterval(timer);
+      try { await load(k); } catch { return; }
+      if (mine !== turn) return;
+      const was = cards[now];
+      now = n;
+      rows.forEach((r, i) => r.setAttribute('aria-pressed', i === n));
+      if (was !== k) {
+        cards.forEach(x => x.both.forEach(c => { c.classList.toggle('on', x === k || x === was); c.style.zIndex = x === k ? 2 : 1; }));
+        k.both.forEach(c => { c.classList.remove('up'); c.offsetWidth; c.classList.add('up'); });
+        start(k);
+        if (was) setTimeout(() => { if (was !== cards[now]) { was.both.forEach(c => c.classList.remove('on', 'up')); was.stop(); } }, 1000);
+      }
+      walk();
+    };
+    // Tapping a session stays on it. Tapping the other phone stops everything, and again carries on with the week
+    const hold = make('button', 'hold', phone), said = make('p', 'vh', phone.parentNode);
+    said.setAttribute('role', 'status');
+    const label = () => { hold.setAttribute('aria-label', held ? 'Play the moving phone' : 'Pause the moving phone'); hold.classList.toggle('held', held); };
+    hold.onclick = () => { held = !held; label(); if (!held) { chosen = false; if (now >= 0) walk(); } };
+    label();
+    const rows = cards.map((k, i) => {
+      const [top, bottom, text] = ROWS[k.d.day], r = make('button', 'tapday', plan, text);
+      r.style.top = top + '%'; r.style.height = bottom - top + '%';
+      r.onclick = () => { chosen = true; held = false; label(); said.textContent = text; show(i); };
+      return r;
+    });
+    make('p', 'try', phone.parentNode, 'Tap a session');
+    less.addEventListener('change', () => { if (now >= 0) { start(cards[now]); walk(); } });
+    if (!less.matches) show(cards.length - 1);
   }
+
+  if (!document.documentElement.classList.contains('move')) return;
+
   const hero = document.querySelector('.hero');
 
   // Headline: each word sits behind a mask, and words on the same line rise together
