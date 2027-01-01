@@ -1,5 +1,5 @@
 /* Copied from the app (goat-coach web/shapes_move.js): change it there first. Used by hero.js for the phone on the home page.
-   The glowing shapes move, slowly (James, 1 January 2027): easy drifts like a lava lamp, tempo flows, strength's stones climb up each other and drop, rest breathes.
+   The glowing shapes move, slowly (James, 1 January 2027): easy drifts like a lava lamp, tempo flows, strength's stones gently climb each other, rest breathes.
    Intervals and long runs move in the same spirit. Drawn on a canvas at about 30 pictures a second from the same outlines and colours as web/shapes.js, starting from the still picture.
    Nothing moves when the phone asks for less motion, or while the page is out of sight. Off with "shapes_move": false in people/member.json. */
 const larchMove=(()=>{
@@ -10,11 +10,9 @@ const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))},${a})`;
 const parse=d=>{const out=[];let c='',x=0,y=0,n=[];for(const t of d.match(/[MCLVHZ]|-?\d+(?:\.\d+)?/g)){if(/[A-Z]/.test(t)){c=t;n=[];if(c==='Z')out.push(['Z']);continue}n.push(+t);
   if(c==='V'){y=n[0];out.push(['L',x,y]);n=[]}else if(c==='H'){x=n[0];out.push(['L',x,y]);n=[]}else if(n.length===(c==='C'?6:2)){x=n[n.length-2];y=n[n.length-1];out.push([c,...n]);n=[]}}return out};
 const middle=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p)for(let i=1;i<q.length;i+=2){a=Math.min(a,q[i]);b=Math.max(b,q[i]);c=Math.min(c,q[i+1]);d=Math.max(d,q[i+1])}return [(a+b)/2,(c+d)/2]};
-/* strength: how far a stone is from its place in the stack, t seconds into a round of 15. dx, dy = where it lies once it has dropped */
-const ROUND=15,stone=(t,fall,climb,dx,dy)=>{t%=ROUND;let x=0,y=0,q=0;const land=(at,k)=>{const w=t-at;return w>0&&w<1.2?k*Math.exp(-4*w)*Math.cos(9*w):0};
-  if(t>fall&&t<climb){const u=(t-fall)/1.25;x=dx*ease(u/.75);const f=cl((u-.12)/.88);y=dy*f*f;q=land(fall+1.25,.09)}
-  else if(t>=climb){const u=(t-climb)/2.8;if(u<1){x=dx*(1-ease((u-.38)/.62));y=dy*(1-ease(u/.72))-9*S(PI*cl((u-.45)/.55))}else q=land(climb+2.8,.05)}
-  return {x,y,q}};
+/* strength: a round of 12 seconds. Each block slides gently down beside the others, then climbs back up; the lower one goes first on the way up (James, 1 January 2027: "should gently climb").
+   Gives 0 when it is on the stack and 1 when it is down. They stay high enough to be seen above the card */
+const ROUND=12,low=(s,i)=>{const t=s%ROUND,w=i===2?0:.5;return ease((t-.6-w)/3.4)*(1-ease((t-(i===2?6:5))/4.4))};
 /* one mover per kind: (point, seconds, layer number, strength of movement, layer's middle) -> where the point goes */
 const MOVE={
  easy:([x,y],s,i,a,[cx,cy])=>{const dx=x-cx,dy=y-cy,t=Math.atan2(dy,dx),q=1+a*(.085*S(2*t+.62*s)+.03*S(3*t-.47*s+1)),v=S(.42*s);return [cx+dx*q*(1-.05*a*v)+a*9*S(.27*s+.8),cy+dy*q*(1+.07*a*v)-a*17*v]},
@@ -22,11 +20,11 @@ const MOVE={
  speed:([x,y],s,i,a)=>[x,y>740?y:y-a*11*S(x/70-.95*s+i*1.3)],
  long:([x,y],s,i,a)=>i?[x,y>740?y:y+a*5*S(x/105+(i%2?.36:-.3)*s+i)]:[x,y-a*13*S(.3*s)],
  rest:([x,y],s,i,a)=>{const t=((s-i*.3)%10+10)%10,b=t<4?ease(t/4):1-ease((t-4)/6);return [x,y>740?y:y-a*(21-4*i)*b*(1+.18*S(x/110+i))]},
- gym:([x,y],s,i,a,[cx,cy])=>{const m=i===1?stone(s,5.3,7.9,-64,34):i===2?stone(s,4.4,9.6,84,122):{x:0,y:0,q:0},n=s%ROUND,hit=w=>n>w&&n<w+1?.035*Math.exp(-4*(n-w))*Math.cos(9*(n-w)):0,q=i?m.q:hit(5.65)+hit(6.65);
-  return [cx+(x-cx)*(1+q)+m.x*a,cy+(y-cy)*(1-q)+m.y*a+(i?a*1.5*S(.8*s+i):0)]}};
+ gym:([x,y],s,i,a,[cx,cy])=>{const u=i?low(s,i):0,dx=i===2?-92:34,dy=i===2?74:12,q=a*.022*S(.55*s-i*.9);
+  return [cx+(x-cx)*(1+q)+a*dx*ease(u/.7),cy+(y-cy)*(1-q)+a*dy*ease((u-.2)/.8)]}};
 MOVE.join=MOVE.long;
 /* the lights inside wander further than the edge does: that is most of the lava lamp */
-const DRIFT={easy:[30,58,.33],tempo:[30,9,.38],speed:[7,7,.6],long:[20,6,.25],rest:[22,6,.3],gym:[9,8,.4],join:[20,6,.25]};
+const DRIFT={easy:[30,58,.33],tempo:[30,9,.38],speed:[7,7,.6],long:[20,6,.25],rest:[22,6,.3],gym:[18,16,.36],join:[20,6,.25]};
 /* cv: a canvas laid exactly over the still picture. Returns a function that stops it */
 return (cv,kind,layers,o={})=>{
  const still=o.still,M=MOVE[kind],D=DRIFT[kind],g=cv.getContext('2d');if(!g||!M)return()=>{};
@@ -50,7 +48,7 @@ return (cv,kind,layers,o={})=>{
    if(see<1){g.setTransform(1,0,0,1,0,0);g.globalAlpha=see;g.drawImage(sheet,0,0);g.globalAlpha=1}})};
  const show=v=>{if(v===on)return;on=v;cv.style.visibility=v?'visible':'hidden';if(still)still.style.visibility=v?'hidden':''};
  const tick=now=>{if(dead)return;if(t0&&!cv.isConnected){dead=true;return}raf=requestAnimationFrame(tick);if(now-last<30)return;const amp=o.amp?o.amp():1;if(less.matches||!amp||o.pause&&o.pause()){if(less.matches||!amp){show(false);t0=0}else if(t0)t0+=Math.min(100,now-last);last=now;return}
-  if(last>0&&now-last>400&&t0)t0+=now-last;last=now;if(!fit())return;if(!t0)t0=now-(o.from||0)*1000;const s=(now-t0)/1000;if(still&&still.style.transform!==cv.style.transform)cv.style.transform=still.style.transform;paint(s,kind==='gym'?1:amp*ease(s/3));show(true)};
+  if(last>0&&now-last>400&&t0)t0+=now-last;last=now;if(!fit())return;if(!t0)t0=now;const s=(now-t0)/1000;if(still&&still.style.transform!==cv.style.transform)cv.style.transform=still.style.transform;paint(s,amp*ease(s/(kind==='gym'?1:3)));show(true)};
  cv.style.visibility='hidden';raf=requestAnimationFrame(tick);
  return Object.assign(()=>{dead=true;cancelAnimationFrame(raf);show(false)},{kind,layers,at:(s,a=1)=>{dead=true;cancelAnimationFrame(raf);if(fit()){if(still)cv.style.transform=still.style.transform;paint(s,a);show(true)}}})}})();
 /* one made-up week: outlines and colours taken from the app's own screens, in light. Pictures: shots/days/ */
