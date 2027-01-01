@@ -13,32 +13,34 @@
 
   if (!document.documentElement.classList.contains('move')) return;
 
-  // The lower phone: five days in turn, each with its shape moving (shapes/move.js). Without it, or with less motion, the still picture stays
-  const phone = document.querySelector('.ph.green'), days = typeof DAYS === 'undefined' ? [] : DAYS;
-  if (phone && days.length && typeof larchMove === 'function') {
+  // The two phones walk through one week: the outline and ticks move down the plan, and the other phone shows that day, its shape moving (shapes/move.js).
+  // It opens on Sunday, like the still pictures. Without move.js, or with less motion, the still pictures stay
+  const phone = document.querySelector('.ph.green'), plan = document.querySelector('.ph.plan2'), days = typeof DAYS === 'undefined' ? [] : DAYS;
+  if (phone && plan && days.length && typeof larchMove === 'function') {
     let onScreen = true, now = -1, stop;
     new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(phone);
+    const layer = (at, ...kids) => { const c = document.createElement('div'); c.className = 'day'; c.append(...kids); at.append(c); return c; };
     const cards = days.map(d => {
-      const c = document.createElement('div'), cv = document.createElement('canvas'), ui = new Image();
-      c.className = 'day'; c.style.background = d.bg; cv.style.transform = d.move; ui.alt = '';
-      c.append(cv, ui); phone.append(c);
-      return { c, cv, ui, d };
+      const cv = document.createElement('canvas'), ui = new Image(), wk = new Image();
+      ui.alt = wk.alt = ''; cv.style.transform = d.move;
+      const c = layer(phone, cv, ui); c.style.background = d.bg;
+      return { d, cv, ui, wk, both: [c, layer(plan, wk)] };
     });
+    const load = k => { if (!k.ui.src) { k.ui.src = `shots/days/${k.d.day}.webp`; k.wk.src = `shots/days/plan-${k.d.day}.webp`; } return Promise.all([k.ui.decode(), k.wk.decode()]); };
     const go = async n => {
-      const k = cards[n];
-      if (!k.ui.src) k.ui.src = `shots/days/${k.d.kind}.webp`;
-      try { await k.ui.decode(); } catch { return; }
+      const k = cards[n], after = (n + 1) % cards.length;
+      try { await load(k); } catch { return; }
       const old = stop, was = cards[now];
       // strength starts just before its first stone drops, so a whole round fits
       stop = larchMove(k.cv, k.d.kind, k.d.layers, { pause: () => !onScreen, from: k.d.kind === 'gym' ? 3 : 0 });
-      cards.forEach(x => x.c.classList.toggle('on', x === k || x === was)); k.c.style.zIndex = 2; if (was) was.c.style.zIndex = 1;
-      k.c.classList.remove('in'); k.c.offsetWidth; k.c.classList.add('in');
+      cards.forEach(x => x.both.forEach(c => { c.classList.toggle('on', x === k || x === was); c.style.zIndex = x === k ? 2 : 1; }));
+      k.both.forEach(c => { c.classList.remove('in'); c.offsetWidth; c.classList.add('in'); });
       now = n;
-      setTimeout(() => { if (was) was.c.classList.remove('on', 'in'); old && old(); }, 1000);
-      let left = k.d.kind === 'gym' ? 11000 : 7500;
-      const wait = setInterval(() => { if (onScreen && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go((n + 1) % cards.length); } }, 250);
+      setTimeout(() => { if (was) was.both.forEach(c => c.classList.remove('on', 'in')); old && old(); load(cards[after]).catch(() => {}); }, 1000);
+      let left = k.d.kind === 'gym' ? 11000 : 5500;
+      const wait = setInterval(() => { if (onScreen && !document.hidden && (left -= 250) <= 0) { clearInterval(wait); go(after); } }, 250);
     };
-    go(0);
+    go(cards.length - 1);
   }
   const hero = document.querySelector('.hero');
 
