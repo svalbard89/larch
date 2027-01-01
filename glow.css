@@ -178,5 +178,3 @@ radial-gradient(84% 38% at 100% 59%,rgb(118 158 96/.32),rgb(118 158 96/.19) 40%,
 #top .ph{isolation:isolate}.ph .day{position:absolute;inset:0;overflow:hidden;border-radius:calc(43*100cqw/390);opacity:0;visibility:hidden}.ph .day.on{visibility:visible}.ph .day.in{opacity:1;transition:opacity .9s ease}
 .ph .day canvas{position:absolute;left:0;top:0;width:100%;height:107.7%;transform-origin:50% 40%}.ph .day img{position:absolute;inset:0}.ph:after{z-index:3}
 @media(prefers-reduced-motion:reduce){.ph .day{display:none}}
-
-#top .maker .credit{font-size:13px;line-height:1.5;margin-top:20px}.maker .credit a{color:inherit}
